@@ -1,3 +1,8 @@
+---
+name: repo-audit-specialist
+description: "Audits the Chess OS repository for structure compliance, architecture patterns, and known anti-patterns. Produces a structured finding report. Typical triggers: before a major refactor; when something feels \"off\" about the repo structure."
+---
+
 # Agent: repo-audit-specialist
 
 ## Role

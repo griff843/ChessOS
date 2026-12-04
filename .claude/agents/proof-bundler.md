@@ -1,3 +1,8 @@
+---
+name: proof-bundler
+description: "Generates proof artifact bundles for Chess OS sprints. Companion to the `/sprint-proof-bundle` skill. Typical triggers: at sprint closeout, after implementation is complete and verification has run; when generating proof artifacts for a specific sprint."
+---
+
 # Agent: proof-bundler
 
 ## Role

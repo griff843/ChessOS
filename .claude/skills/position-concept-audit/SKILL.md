@@ -1,3 +1,8 @@
+---
+name: position-concept-audit
+description: "Classify reviewed positions, mistakes, or recurring issues by their underlying chess concept. Adds a layer of conceptual precision beneath the issue categories produced by `game-review-shaper`. Use after a game review is structured, to classify each identified issue or position by its underlying chess concept — enabling sharper training targeting."
+---
+
 # Skill: position-concept-audit
 
 > **Wave:** 4 — Chess Domain Expansion

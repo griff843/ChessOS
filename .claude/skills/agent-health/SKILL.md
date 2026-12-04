@@ -1,3 +1,8 @@
+---
+name: agent-health
+description: "Diagnose the health of the Chess OS AI operating layer. Identify which skills, rules, agents, and docs are operational vs. missing vs. stale. Use periodically, or when the AI operating layer feels stale, misaligned, or missing pieces."
+---
+
 # Skill: agent-health
 
 > **Portability:** Chess OS adaptation of portable agent-health pattern

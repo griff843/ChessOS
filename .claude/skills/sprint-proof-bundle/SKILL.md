@@ -1,3 +1,8 @@
+---
+name: sprint-proof-bundle
+description: "Generate a complete proof bundle for a finished sprint. Captures all evidence that the sprint is actually done: git status, typecheck, build, test results, and a closeout report. Use at sprint closeout, after implementation and verification are complete."
+---
+
 # Skill: sprint-proof-bundle
 
 > **Portability:** Chess OS adaptation of portable sprint-proof-bundle pattern

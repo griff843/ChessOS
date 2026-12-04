@@ -1,3 +1,8 @@
+---
+name: sprint-plan
+description: "Read Chess OS's current status docs and produce a recommendation for the next best sprint: what to do, why, which model to use, and a ready-to-use prompt starter. Use at the start of any session when the next sprint has not yet been chosen."
+---
+
 # Skill: sprint-plan
 
 > **Portability:** Chess OS adaptation of portable sprint-plan pattern

@@ -1,3 +1,8 @@
+---
+name: game-review-shaper
+description: "Convert a rough game, PGN, lesson, or review request into a structured game review frame. Separates issue types, identifies themes, and prepares findings for training work. Use when starting a post-game review, converting a vague \"what went wrong\" into a structured analysis frame."
+---
+
 # Skill: game-review-shaper
 
 > **Wave:** 3 — Chess Domain Diagnostics

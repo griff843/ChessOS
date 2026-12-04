@@ -1,3 +1,8 @@
+---
+name: documentation-maintainer
+description: "Keeps Chess OS documentation aligned with code changes. Prevents drift between implementation and docs. Typical triggers: after any sprint that changes types, exports, or public interfaces; when status docs feel stale."
+---
+
 # Agent: documentation-maintainer
 
 ## Role
