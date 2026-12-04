@@ -1,3 +1,8 @@
+---
+name: session-quality-evaluator
+description: "Evaluate the quality and usefulness of a generated or completed Chess OS training session. Determines whether the session addressed the right weakness, with the right exercises, at the right depth. Use after a Chess OS training session has been generated or completed, to evaluate whether it matched the target weakness and was likely to be useful."
+---
+
 # Skill: session-quality-evaluator
 
 > **Wave:** 4 — Chess Domain Expansion

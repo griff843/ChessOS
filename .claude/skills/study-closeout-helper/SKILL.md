@@ -1,3 +1,8 @@
+---
+name: study-closeout-helper
+description: "Verify whether a review/training cycle is actually complete. Classify the loop state, identify what is missing, and determine whether the system is ready to move to the next cycle. Use after completing or attempting a Chess OS diagnostic loop cycle. Verify whether the cycle is actually closed before starting the next one."
+---
+
 # Skill: study-closeout-helper
 
 > **Wave:** 4 — Chess Domain Expansion

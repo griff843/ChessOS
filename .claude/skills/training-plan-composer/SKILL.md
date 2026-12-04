@@ -1,3 +1,8 @@
+---
+name: training-plan-composer
+description: "Turn identified weaknesses, review findings, or study goals into a practical, staged training plan. Converts analysis into action. Use after a game review is structured, or when converting a known weakness or study goal into a concrete training plan."
+---
+
 # Skill: training-plan-composer
 
 > **Wave:** 3 — Chess Domain Diagnostics

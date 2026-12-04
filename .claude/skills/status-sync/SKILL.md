@@ -1,3 +1,8 @@
+---
+name: status-sync
+description: "Sync Chess OS status docs after a sprint completes. Prevents drift between what the code does, what docs say, and what the project's sprint queue shows. Use after every sprint closeout, to keep status docs current."
+---
+
 # Skill: status-sync
 
 > **Portability:** Chess OS adaptation of portable status-sync pattern

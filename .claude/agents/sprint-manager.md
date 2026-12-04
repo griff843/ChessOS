@@ -1,3 +1,8 @@
+---
+name: sprint-manager
+description: "Orchestrates the full Chess OS sprint workflow from planning through closeout. Keeps the sprint lifecycle on track and ensures no step is skipped. Typical triggers: to start a sprint session (What do we work on? How do we set it up?); to manage an in-progress sprint (Am I on track? What's next in the flow?)."
+---
+
 # Agent: sprint-manager
 
 ## Role

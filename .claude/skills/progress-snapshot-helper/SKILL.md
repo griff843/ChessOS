@@ -1,3 +1,8 @@
+---
+name: progress-snapshot-helper
+description: "Produce a concise, honest summary of recent chess improvement state. Identify what is improving, what is still costly, what patterns keep recurring, and what the best next focus is. Use periodically, to summarize recent improvement state and identify where focus should go next."
+---
+
 # Skill: progress-snapshot-helper
 
 > **Wave:** 3 — Chess Domain Diagnostics

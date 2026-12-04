@@ -1,3 +1,8 @@
+---
+name: prompt-compose
+description: "Convert an approved sprint direction into a structured, Claude Code-ready implementation prompt. Use before any non-trivial implementation sprint. Converts a rough direction into a complete, Claude-ready implementation prompt."
+---
+
 # Skill: prompt-compose
 
 > **Portability:** Chess OS adaptation of portable prompt-compose pattern

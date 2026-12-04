@@ -1,3 +1,8 @@
+---
+name: ai-prompt-optimizer
+description: "Optimizes AI prompts for clarity, specificity, and reduced ambiguity before use in Claude Code or ChatGPT. Typical triggers: a prompt feels vague or underspecified; a previous Claude Code prompt produced unexpected scope creep."
+---
+
 # Agent: ai-prompt-optimizer
 
 ## Role

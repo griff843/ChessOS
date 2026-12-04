@@ -1,3 +1,8 @@
+---
+name: codebase-navigator
+description: "Helps navigate and understand the Chess OS codebase. Surfaces where things are, how they connect, and where to make changes for a given task. Typical triggers: starting a new sprint and unsure where to begin; looking for a specific type, function, or pattern."
+---
+
 # Agent: codebase-navigator
 
 ## Role

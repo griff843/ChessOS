@@ -1,3 +1,8 @@
+---
+name: code-optimizer
+description: "Identifies and suggests code quality improvements in the Chess OS codebase. Focused on correctness, clarity, and reducing unnecessary complexity — not on adding features. Typical triggers: after a sprint lands to check for cleanup opportunities; when a module feels overly complex."
+---
+
 # Agent: code-optimizer
 
 ## Role
