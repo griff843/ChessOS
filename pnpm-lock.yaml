@@ -16,14 +16,14 @@ importers:
         version: 2.2.1
     devDependencies:
       '@agent-os/adapters':
-        specifier: file:/home/griff843/code/Agent-OS/.out/packages/agent-os-adapters-0.1.0.tgz
-        version: file:../Agent-OS/.out/packages/agent-os-adapters-0.1.0.tgz(@agent-os/core@file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz)
+        specifier: file:vendor/agent-os/agent-os-adapters-0.1.0.tgz
+        version: file:vendor/agent-os/agent-os-adapters-0.1.0.tgz(@agent-os/core@file:vendor/agent-os/agent-os-core-0.1.0.tgz)
       '@agent-os/cli':
-        specifier: file:/home/griff843/code/Agent-OS/.out/packages/agent-os-cli-0.1.0.tgz
-        version: file:../Agent-OS/.out/packages/agent-os-cli-0.1.0.tgz(@agent-os/adapters@file:../Agent-OS/.out/packages/agent-os-adapters-0.1.0.tgz(@agent-os/core@file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz))(@agent-os/core@file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz)
+        specifier: file:vendor/agent-os/agent-os-cli-0.1.0.tgz
+        version: file:vendor/agent-os/agent-os-cli-0.1.0.tgz(@agent-os/adapters@file:vendor/agent-os/agent-os-adapters-0.1.0.tgz(@agent-os/core@file:vendor/agent-os/agent-os-core-0.1.0.tgz))(@agent-os/core@file:vendor/agent-os/agent-os-core-0.1.0.tgz)
       '@agent-os/core':
-        specifier: file:/home/griff843/code/Agent-OS/.out/packages/agent-os-core-0.1.0.tgz
-        version: file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz
+        specifier: file:vendor/agent-os/agent-os-core-0.1.0.tgz
+        version: file:vendor/agent-os/agent-os-core-0.1.0.tgz
       '@playwright/test':
         specifier: ^1.58.2
         version: 1.58.2
@@ -163,15 +163,15 @@ importers:
 
 packages:
 
-  '@agent-os/adapters@file:../Agent-OS/.out/packages/agent-os-adapters-0.1.0.tgz':
-    resolution: {integrity: sha512-ynPOk6bYgRpLy/+eYUSlSrICHz6OVdI8AOrA9O+ErTviEalKTFY4Ipj72laK1j40L37gK7fnl/IIHL234G/7JA==, tarball: file:../Agent-OS/.out/packages/agent-os-adapters-0.1.0.tgz}
+  '@agent-os/adapters@file:vendor/agent-os/agent-os-adapters-0.1.0.tgz':
+    resolution: {integrity: sha512-tubgmYtVA2iqg/175BGkrkzqbN8aSIs1wihgfq65HILLfvGORzLieXL+P0xQddJi2ASdjvPTHr3qFMGySkLErQ==, tarball: file:vendor/agent-os/agent-os-adapters-0.1.0.tgz}
     version: 0.1.0
     engines: {node: '>=22'}
     peerDependencies:
       '@agent-os/core': 0.1.0
 
-  '@agent-os/cli@file:../Agent-OS/.out/packages/agent-os-cli-0.1.0.tgz':
-    resolution: {integrity: sha512-cq3R1k4/18hJiPBs95VPxwNew0e+icznR17hzwFDaR0wXpIV11H9LgVo/jcYqjgD8ku/E3Hc0DTSoczrq5mNOg==, tarball: file:../Agent-OS/.out/packages/agent-os-cli-0.1.0.tgz}
+  '@agent-os/cli@file:vendor/agent-os/agent-os-cli-0.1.0.tgz':
+    resolution: {integrity: sha512-6hvTb29rAvy8cYWSMFAH7vtVdFThMkSeY/qZ/hXVkdGugdPED/LhepXjTRszIIG0o4eideJOeQrqPw7Y8ng1/A==, tarball: file:vendor/agent-os/agent-os-cli-0.1.0.tgz}
     version: 0.1.0
     engines: {node: '>=22'}
     hasBin: true
@@ -179,8 +179,8 @@ packages:
       '@agent-os/adapters': 0.1.0
       '@agent-os/core': 0.1.0
 
-  '@agent-os/core@file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz':
-    resolution: {integrity: sha512-ZeTvhxBbnrV0T/T9+q8Hf5FUDrOjqgU0kGX5cUNSRpnptCw3/Y8LGYvOaqYVzp3JDczze3muoeiFs8BLLVam6Q==, tarball: file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz}
+  '@agent-os/core@file:vendor/agent-os/agent-os-core-0.1.0.tgz':
+    resolution: {integrity: sha512-0dHHA6vdAagu4kOt8OCNzvFLNZX7T3AHv7PUK8ssj4ywlWs21TuK4S/5IRcwThL5z5djTd7bfUqAuUMgndes/w==, tarball: file:vendor/agent-os/agent-os-core-0.1.0.tgz}
     version: 0.1.0
     engines: {node: '>=22'}
 
@@ -1125,16 +1125,16 @@ packages:
 
 snapshots:
 
-  '@agent-os/adapters@file:../Agent-OS/.out/packages/agent-os-adapters-0.1.0.tgz(@agent-os/core@file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz)':
+  '@agent-os/adapters@file:vendor/agent-os/agent-os-adapters-0.1.0.tgz(@agent-os/core@file:vendor/agent-os/agent-os-core-0.1.0.tgz)':
     dependencies:
-      '@agent-os/core': file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz
+      '@agent-os/core': file:vendor/agent-os/agent-os-core-0.1.0.tgz
 
-  '@agent-os/cli@file:../Agent-OS/.out/packages/agent-os-cli-0.1.0.tgz(@agent-os/adapters@file:../Agent-OS/.out/packages/agent-os-adapters-0.1.0.tgz(@agent-os/core@file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz))(@agent-os/core@file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz)':
+  '@agent-os/cli@file:vendor/agent-os/agent-os-cli-0.1.0.tgz(@agent-os/adapters@file:vendor/agent-os/agent-os-adapters-0.1.0.tgz(@agent-os/core@file:vendor/agent-os/agent-os-core-0.1.0.tgz))(@agent-os/core@file:vendor/agent-os/agent-os-core-0.1.0.tgz)':
     dependencies:
-      '@agent-os/adapters': file:../Agent-OS/.out/packages/agent-os-adapters-0.1.0.tgz(@agent-os/core@file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz)
-      '@agent-os/core': file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz
+      '@agent-os/adapters': file:vendor/agent-os/agent-os-adapters-0.1.0.tgz(@agent-os/core@file:vendor/agent-os/agent-os-core-0.1.0.tgz)
+      '@agent-os/core': file:vendor/agent-os/agent-os-core-0.1.0.tgz
 
-  '@agent-os/core@file:../Agent-OS/.out/packages/agent-os-core-0.1.0.tgz': {}
+  '@agent-os/core@file:vendor/agent-os/agent-os-core-0.1.0.tgz': {}
 
   '@alloc/quick-lru@5.2.0': {}
 
