@@ -1,6 +1,6 @@
 import { mkdir } from "fs/promises";
 import { join } from "path";
-import { test, expect } from "./fixtures";
+import { test, expect, OUT } from "./fixtures";
 
 type ExerciseView = {
   exerciseId: string;
@@ -13,7 +13,7 @@ type ExerciseView = {
   exerciseType: string;
 };
 
-const SCREENSHOT_DIR = join(process.cwd(), "out", "screenshots", "product-audit");
+const SCREENSHOT_DIR = join(OUT, "screenshots", "product-audit");
 const TACTICAL_CANDIDATES = [
   "session-33cecce1",
   "session-7a601d52",
@@ -156,7 +156,7 @@ test.describe("Product audit", () => {
 
     await page.goto(`/sessions/${chosenSessionId}`);
     await expect(page.getByText("Completed", { exact: true })).toBeVisible();
-    await expect(page.locator("text=Accuracy")).toBeVisible();
+    await expect(page.getByText("Accuracy", { exact: true })).toBeVisible();
     await capture(page, "session-detail-complete.png");
   });
 

@@ -40,6 +40,7 @@ import type {
   SessionAnalytics,
 } from "@chess-os/training";
 import {
+  getOutDir,
   getProgressDir,
   getCoachDir,
 } from "@chess-os/db";
@@ -78,7 +79,7 @@ function loadSessionHistory(historyPath: string): SessionHistoryRecord[] {
 function loadSessionAnalyticsMap(
   projectRoot: string
 ): Record<string, SessionAnalytics> | null {
-  const resultsDir = resolve(projectRoot, "out", "results");
+  const resultsDir = resolve(getOutDir(), "results");
   if (!existsSync(resultsDir)) return null;
 
   const map: Record<string, SessionAnalytics> = {};

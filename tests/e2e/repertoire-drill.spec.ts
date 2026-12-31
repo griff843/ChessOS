@@ -206,7 +206,7 @@ test.describe("M010 Repertoire Drill/Productization", () => {
       await expect(page.locator("h1")).toHaveText("Repertoire", { timeout: 10_000 });
 
       // The repair queue entry should show the line name
-      await expect(page.getByText("Scotch Game Mainline")).toBeVisible({ timeout: 5_000 });
+      await expect(page.getByText("Scotch Game Mainline", { exact: true }).first()).toBeVisible({ timeout: 5_000 });
 
       // Find the Drill link that points at scotch_main
       const drillLinks = page.locator('a[href*="preferredLineId=scotch_main"]');

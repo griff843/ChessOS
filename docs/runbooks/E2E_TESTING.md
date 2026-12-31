@@ -4,12 +4,12 @@
 
 - Node.js 20+, pnpm 10+
 - Chromium installed: `npx playwright install chromium`
-- All pipeline artifacts present in `out/` (run pipeline first)
+- Optional: Stockfish. Without it, the tests that analyze a game or compare moves are skipped or fail
 
 ## Running Tests
 
 ```bash
-# Full suite (45 tests)
+# Full suite
 pnpm test:e2e
 
 # Smoke tests only (routes + empty states)
@@ -24,7 +24,9 @@ npx playwright test tests/e2e/study-flow.spec.ts
 
 ## How It Works
 
-Tests run against a dev server on port 3001. Playwright auto-starts the server unless one is already running.
+Playwright starts its own dev server on port 3401. `tests/global-setup.ts` then deletes `.e2e/` and rebuilds it from the games in `tests/seed/`, so the tests work on a fresh copy and never touch the real `out/` or `data/pgn/`. The app finds that folder through `CHESS_OS_OUT_DIR` and `PGN_DIR`.
+
+To use a browser Playwright did not install, set `CHESS_OS_CHROMIUM_PATH`.
 
 Server actions are tested via `/api/test` — a POST endpoint that dispatches to the real server action functions. This route is guarded and returns 404 in production.
 
@@ -73,6 +75,5 @@ npx playwright test -g "study page renders"
 | Problem | Fix |
 |---------|-----|
 | Timeout on first run | Dev server cold start; increase `webServer.timeout` in `playwright.config.ts` |
-| Port 3001 in use | Stop existing server or set a different port |
-| `.test-bak` files left behind | Test crashed mid-run; manually rename back (remove `.test-bak` suffix) |
-| "Exercise corpus not found" | Run the full pipeline to generate `out/datasets/training-exercises.jsonl` |
+| Port 3401 in use | Stop existing server or set a different port |
+| A test needs different data | Add or change a game in `tests/seed/games/`; see `tests/seed/README.md` |

@@ -34,20 +34,6 @@ import {
 import type { ProgressStore, SessionResultInput } from "@chess-os/training";
 import { getProgressDir } from "@chess-os/db";
 
-function findProjectRoot(): string {
-  let dir = process.cwd();
-  while (true) {
-    const ws = resolve(dir, "pnpm-workspace.yaml");
-    try {
-      if (existsSync(ws)) return dir;
-    } catch {}
-    const parent = dirname(dir);
-    if (parent === dir) break;
-    dir = parent;
-  }
-  return process.cwd();
-}
-
 function main(): void {
   console.log("[record] chess-os session result recorder (M6B)");
 

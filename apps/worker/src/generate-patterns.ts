@@ -1,3 +1,4 @@
+import { getOutDir } from "@chess-os/db";
 import { resolve, dirname } from "path";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "fs";
 import {
@@ -10,25 +11,10 @@ import type {
   TacticalPattern,
 } from "@chess-os/training";
 
-function findProjectRoot(): string {
-  let dir = process.cwd();
-  while (true) {
-    const ws = resolve(dir, "pnpm-workspace.yaml");
-    try {
-      if (existsSync(ws)) return dir;
-    } catch {}
-    const parent = dirname(dir);
-    if (parent === dir) break;
-    dir = parent;
-  }
-  return process.cwd();
-}
-
 function main(): void {
   console.log("[patterns] chess-os tactical pattern library generation (M12D)");
 
-  const projectRoot = findProjectRoot();
-  const outDir = resolve(projectRoot, "out");
+  const outDir = getOutDir();
 
   // 1. Load exercise corpus
   const corpusPath = resolve(outDir, "datasets", "training-exercises.jsonl");

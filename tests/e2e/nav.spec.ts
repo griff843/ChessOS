@@ -1,7 +1,7 @@
-import { test, expect } from "../fixtures";
+import { test, expect, OUT } from "../fixtures";
 import { join } from "path";
 
-const SCREENSHOT_DIR = join(__dirname, "..", "..", "out", "audit-screenshots");
+const SCREENSHOT_DIR = join(OUT, "audit-screenshots");
 
 test.describe("M-NAV-01 Navigation / Discoverability", () => {
   // ── 1. Games in sidebar + route loads ────────────────────────────

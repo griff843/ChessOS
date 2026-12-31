@@ -13,25 +13,10 @@ import {
   PRODUCTION_EXCLUDED_FEATURES,
 } from "@chess-os/training";
 import type { TrainingDatasetRow, DecisionTreeParams } from "@chess-os/training";
-import { getIntelligenceOutputDir, getModelsOutputDir } from "@chess-os/db";
-
-function findProjectRoot(): string {
-  let dir = process.cwd();
-  while (true) {
-    const ws = resolve(dir, "pnpm-workspace.yaml");
-    try {
-      if (existsSync(ws)) return dir;
-    } catch {}
-    const parent = dirname(dir);
-    if (parent === dir) break;
-    dir = parent;
-  }
-  return process.cwd();
-}
+import { getOutDir, getIntelligenceOutputDir, getModelsOutputDir } from "@chess-os/db";
 
 export function generateTrainingTargets(topN = parseInt(process.env.TOP_N ?? "10", 10)) {
   console.log("[targets] chess-os training target generation (M5C)");
-  const projectRoot = findProjectRoot();
   const modelsDir = getModelsOutputDir();
   const ablationPath = resolve(modelsDir, "feature-ablation.json");
   const treeModelPath = resolve(modelsDir, "tree-model.json");
@@ -60,7 +45,7 @@ export function generateTrainingTargets(topN = parseInt(process.env.TOP_N ?? "10
     console.log("[targets] feature ablation artifact missing; falling back to tree-model.json");
   }
 
-  const gamesDir = resolve(projectRoot, "out", "games");
+  const gamesDir = resolve(getOutDir(), "games");
   if (!existsSync(gamesDir)) {
     throw new Error(`[targets] no games found: ${gamesDir}`);
   }
@@ -74,7 +59,7 @@ export function generateTrainingTargets(topN = parseInt(process.env.TOP_N ?? "10
 
   console.log(`[targets] processing ${gameDirs.length} game(s)${targetGameId ? ` (GAME_ID=${targetGameId})` : ""}`);
 
-  const aggregatedDir = resolve(projectRoot, "out", "datasets");
+  const aggregatedDir = resolve(getOutDir(), "datasets");
   mkdirSync(aggregatedDir, { recursive: true });
   const aggregatedPath = resolve(aggregatedDir, "training-targets.jsonl");
   writeFileSync(aggregatedPath, "", "utf-8");

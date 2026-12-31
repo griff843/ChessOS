@@ -4,7 +4,7 @@ import { join } from "path";
 
 const LOST_GAME_ID = "griff843_vs_Dinernur_2026.03.11";
 const NOT_LOST_GAME_ID = "game1";
-const SCREENSHOT_DIR = join(__dirname, "..", "..", "out", "audit-screenshots");
+const SCREENSHOT_DIR = join(OUT, "audit-screenshots");
 
 test.describe("Repair Targets — UI Audit", () => {
   // ── 1. Repair target section appears in coaching review ───────────
@@ -83,12 +83,12 @@ test.describe("Repair Targets — UI Audit", () => {
 
   // ── 5. Summary text is coherent ─────────────────────────────────────
 
-  test("summary mentions primary and secondary focus areas", async ({ page }) => {
+  test("the review names the primary focus area", async ({ page }) => {
     await page.goto(`/games/${LOST_GAME_ID}`);
     await expect(page.locator("h1")).toBeVisible({ timeout: 10_000 });
 
-    // Summary should mention "tactical pattern recognition" as primary focus
-    const summary = page.getByText(/Focus primarily on tactical pattern recognition/);
+    // The verdict names the primary focus; secondary targets have their own test above.
+    const summary = page.getByText(/Your primary training focus should be Tactical Pattern Recognition/);
     await expect(summary).toBeVisible({ timeout: 5_000 });
   });
 

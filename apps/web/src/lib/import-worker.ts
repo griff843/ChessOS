@@ -21,6 +21,7 @@ import {
 import {
   createEngine,
   evaluatePosition,
+  type AnalysisEngine,
   type EngineMode,
   type EvaluatedPosition,
 } from "../../../../packages/engine/src/index";
@@ -50,7 +51,9 @@ export async function runImportEvaluationBatch(
   dirPath: string,
   mode: EngineMode = "stockfish",
   depth = IMPORT_DEPTH,
-  onProgress?: (done: number, total: number) => Promise<void> | void
+  onProgress?: (done: number, total: number) => Promise<void> | void,
+  /** Used instead of starting one. The browser tests replay saved evaluations. */
+  providedEngine?: AnalysisEngine
 ): Promise<ImportBatchResult> {
   const files = (await readdir(dirPath, { withFileTypes: true }))
     .filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === ".pgn")
@@ -68,7 +71,7 @@ export async function runImportEvaluationBatch(
   }
 
   const engineName = mode === "stockfish" ? "stockfish" : "stub-stockfish";
-  const engine = await createEngine({ mode });
+  const engine = providedEngine ?? (await createEngine({ mode }));
   const aggregatedPath = getAggregatedDatasetPath();
   initJsonlFile(aggregatedPath);
 

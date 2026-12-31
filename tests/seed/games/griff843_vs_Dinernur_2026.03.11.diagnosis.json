@@ -1,0 +1,28 @@
+{
+  "gameId": "griff843_vs_Dinernur_2026.03.11",
+  "heroColor": "white",
+  "gameLost": true,
+  "primaryCategory": "tactical_blunder",
+  "losingMove": {
+    "positionId": "griff843_vs_Dinernur_2026.03.11:21",
+    "ply": 21,
+    "moveSan": "g4",
+    "fen": "r5nr/pppk1ppp/5q2/2b5/1PQnp3/8/P1P2PPP/RNB2RK1 w - - 2 11",
+    "phase": "middlegame",
+    "label": "blunder",
+    "evalBefore": 156,
+    "evalAfter": -56,
+    "swingCp": 212
+  },
+  "contributingFactors": [
+    { "category": "practical_collapse", "ply": 25, "moveSan": "Qd4", "swingCp": 640, "note": "Position worsened after the initial setback." },
+    { "category": "calculation_failure", "ply": 29, "moveSan": "Na4", "swingCp": 410, "note": "Missed the reply." },
+    { "category": "tactical_blunder", "ply": 33, "moveSan": "Bxd5+", "swingCp": 380, "note": "Dropped a piece." }
+  ],
+  "explanation": "A tactical oversight at move 11 (g4) cost 212cp. Practice pattern recognition for similar threats.",
+  "finalEvalCp": -1000,
+  "totalCpLoss": 8420,
+  "mistakeCount": 7,
+  "blunderCount": 21,
+  "diagnosedAt": "2026-03-12T12:00:00.000Z"
+}

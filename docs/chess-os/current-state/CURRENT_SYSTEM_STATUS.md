@@ -1,6 +1,6 @@
 # Chess OS — Current System Status
 
-> **Last updated:** 2026-12-31 (M-EVAL-FIX-01 — engine score perspective and mate handling fixed)
+> **Last updated:** 2026-12-31 (M-E2E-01 — browser tests run on a fresh copy)
 > **Branch:** codex/m15-runtime-complete
 > **Authority:** This doc is the primary current-state truth source. Update after every sprint.
 
@@ -30,7 +30,7 @@ The core pipeline (M1–M9) is fully operational. The web application (M10–M12
 - Game review: unified CoachingReview surface, static board, game context loader
 - Opening branch repair UI, repertoire drill console
 - Coach overview panel, coaching memory summary
-- E2E test suite (Playwright, 61+ tests)
+- E2E test suite (Playwright, 240 tests, self-contained test data)
 - Data integrity: safe-parse, validators, atomic writes
 - Strategic intelligence: pattern library, readiness forecast, composition rationale
 
@@ -116,6 +116,13 @@ The core pipeline (M1–M9) is fully operational. The web application (M10–M12
 
 ---
 
+### Training on Real Games (M-DRILL-GRADING-01, M-CHESSCOM-01, M-E2E-01) — Complete
+- **M-DRILL-GRADING-01:** drills check any move with Stockfish, so a move as good as the engine's choice is correct
+- **M-CHESSCOM-01:** "Get my games" on `/import` downloads Chess.com games, analyzes them and builds a session. Data made before M-EVAL-FIX-01 moves to `out/archive/` on the first run; nothing is deleted. The live Chess.com download has not been run yet, only a stand-in server
+- **M-E2E-01:** browser tests build their own data in `.e2e/` from `tests/seed/`, and no longer read or rename anything in `out/` or `data/pgn/`
+
+---
+
 ## What Is In Progress
 
 - **Web app session verification:** `/study/session-054cd81e` — perspective fix active, browser verification pending
@@ -166,7 +173,7 @@ Top candidates:
 
 ## Open Gaps
 
-- **Artifacts generated before M-EVAL-FIX-01 (2026-12-31) have wrong mistake labels.** Re-run import, targets, exercises, sessions and model training; the F1=93.3% model result and `session-*` files above are not valid evidence.
+- **Artifacts generated before M-EVAL-FIX-01 (2026-12-31) have wrong mistake labels.** "Get my games" or "Analyze PGNs" on `/import` archives them and rebuilds everything; the F1=93.3% model result and `session-*` files above are not valid evidence.
 - demo-game-001 uses old flat row schema — skipped gracefully by schema guard; no longer crashes. Can be removed later or migrated to `tests/fixtures/`.
 - Web app session execution pending browser verification (`/study/session-054cd81e` — perspective fix active)
 - Mobile overflow on home and import pages — horizontal scroll still present; structural layout refactor deferred

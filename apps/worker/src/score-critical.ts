@@ -9,29 +9,15 @@ import {
 import type { TrainingDatasetRow } from "@chess-os/training";
 import type { DecisionTreeParams } from "@chess-os/training";
 import {
+  getOutDir,
   getIntelligenceOutputDir,
   getModelsOutputDir,
   getAggregatedDatasetPath,
 } from "@chess-os/db";
 
-function findProjectRoot(): string {
-  let dir = process.cwd();
-  while (true) {
-    const ws = resolve(dir, "pnpm-workspace.yaml");
-    try {
-      if (existsSync(ws)) return dir;
-    } catch {}
-    const parent = dirname(dir);
-    if (parent === dir) break;
-    dir = parent;
-  }
-  return process.cwd();
-}
-
 function main(): void {
   console.log("[score] chess-os critical position scoring (M5A)");
 
-  const projectRoot = findProjectRoot();
   const modelsDir = getModelsOutputDir();
 
   // 1. Load tree model artifact
@@ -52,7 +38,7 @@ function main(): void {
   console.log(`[score] loaded tree model: ${treePath}`);
 
   // 2. Find games to score
-  const gamesDir = resolve(projectRoot, "out", "games");
+  const gamesDir = resolve(getOutDir(), "games");
   if (!existsSync(gamesDir)) {
     console.error(`[score] no games found: ${gamesDir}`);
     process.exit(1);

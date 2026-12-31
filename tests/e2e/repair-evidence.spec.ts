@@ -4,7 +4,7 @@ import { join } from "path";
 
 const LOST_GAME_ID = "griff843_vs_Dinernur_2026.03.11";
 const NOT_LOST_GAME_ID = "game1";
-const SCREENSHOT_DIR = join(__dirname, "..", "..", "out", "audit-screenshots");
+const SCREENSHOT_DIR = join(OUT, "audit-screenshots");
 
 test.describe("Repair Evidence — UI Audit", () => {
   // ── 1. Evidence section appears in coaching review ────────────────
@@ -103,8 +103,8 @@ test.describe("Repair Evidence — UI Audit", () => {
       // With 1 prior lost game matching the same target → emerging
       await expect(page.getByText("Emerging Pattern")).toBeVisible({ timeout: 5_000 });
 
-      // Stats should show occurrence count
-      await expect(page.getByText(/Seen in/).first()).toBeVisible();
+      // The text beside the badge says how often it has come up
+      await expect(page.getByText(/has appeared \d+ times? before/)).toBeVisible();
 
       await page.screenshot({
         path: join(SCREENSHOT_DIR, "12-evidence-emerging.png"),

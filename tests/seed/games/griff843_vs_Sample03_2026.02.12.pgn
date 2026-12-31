@@ -1,0 +1,9 @@
+[Event "ChessOS test game (engine self-play)"]
+[Site "local"]
+[Date "2026.02.12"]
+[Round "?"]
+[White "Sample03"]
+[Black "griff843"]
+[Result "1-0"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. Nxe5 Qh4 6. Qe2 Bd6 7. Nc4 Bg4 8. g3 Bf4 9. gxh4 h5 10. Qf1 Nf6 11. h3 Be6 12. Kd1 Nxe4 13. Qe2 Bd5 14. Nc3 f6 15. Nxe4 Kf7 16. b3 f5 17. f3 fxe4 18. Rg1 Rh7 19. Qg2 Kg8 20. a4 exf3 21. Qh1 Re8 22. d3 b5 23. Bxf4 Bxc4 24. Rg3 Re7 25. Qxf3 Rf7 26. Qe4 Rxf4 27. Qxf4 Rh8 28. Qg5 Rh7 29. bxc4 Rh6 30. Qxg7# 1-0

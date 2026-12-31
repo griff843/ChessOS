@@ -1,12 +1,13 @@
 import { test as base, expect } from "@playwright/test";
 import { readFile, rename, stat } from "fs/promises";
 import { join } from "path";
+import { E2E_OUT_DIR } from "./e2e-paths";
 
 // ═══════════════════════════════════════════════════
 // Shared Test Fixtures
 // ═══════════════════════════════════════════════════
 
-const OUT = join(__dirname, "..", "out");
+const OUT = E2E_OUT_DIR;
 
 /** Helper to call the test API endpoint */
 async function apiCall(

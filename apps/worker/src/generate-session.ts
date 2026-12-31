@@ -37,24 +37,11 @@ import type {
   SessionHistoryRecord,
 } from "@chess-os/training";
 import {
+  getOutDir,
   getModelsOutputDir,
   getSessionOutputDir,
   getProgressDir,
 } from "@chess-os/db";
-
-function findProjectRoot(): string {
-  let dir = process.cwd();
-  while (true) {
-    const ws = resolve(dir, "pnpm-workspace.yaml");
-    try {
-      if (existsSync(ws)) return dir;
-    } catch {}
-    const parent = dirname(dir);
-    if (parent === dir) break;
-    dir = parent;
-  }
-  return process.cwd();
-}
 
 /**
  * Load session history from JSONL file.
@@ -75,12 +62,10 @@ function main(): void {
   const tag = adaptiveEnabled ? "M6D-adaptive" : "M6D";
   console.log(`[session] chess-os study session generator (${tag})`);
 
-  const projectRoot = findProjectRoot();
 
   // 1. Load exercise corpus from aggregated JSONL
   const exercisesPath = resolve(
-    projectRoot,
-    "out",
+    getOutDir(),
     "datasets",
     "training-exercises.jsonl"
   );
@@ -317,7 +302,7 @@ function main(): void {
     );
 
     // Append to aggregated sessions JSONL
-    const aggregatedDir = resolve(projectRoot, "out", "datasets");
+    const aggregatedDir = resolve(getOutDir(), "datasets");
     mkdirSync(aggregatedDir, { recursive: true });
     appendFileSync(
       resolve(aggregatedDir, "study-sessions.jsonl"),
