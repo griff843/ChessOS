@@ -1,4 +1,5 @@
 import { join, resolve } from "path";
+import { getOutDir } from "@chess-os/db";
 
 function getProjectRoot(): string {
   let dir = process.cwd();
@@ -15,7 +16,7 @@ function getProjectRoot(): string {
 }
 
 export const ROOT = getProjectRoot();
-export const OUT = join(ROOT, "out");
+export const OUT = getOutDir();
 
 /** Folder with the games to learn from. PGN_DIR overrides it. */
 export function getPgnDir(): string {

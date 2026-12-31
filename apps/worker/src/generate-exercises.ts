@@ -9,26 +9,11 @@ import {
 } from "fs";
 import { buildGameTrainingExercises, formatExercisesMd } from "@chess-os/training";
 import type { TrainingDatasetRow, TrainingTargetsResult } from "@chess-os/training";
-import { getIntelligenceOutputDir, getExercisesOutputDir } from "@chess-os/db";
-
-function findProjectRoot(): string {
-  let dir = process.cwd();
-  while (true) {
-    const ws = resolve(dir, "pnpm-workspace.yaml");
-    try {
-      if (existsSync(ws)) return dir;
-    } catch {}
-    const parent = dirname(dir);
-    if (parent === dir) break;
-    dir = parent;
-  }
-  return process.cwd();
-}
+import { getOutDir, getIntelligenceOutputDir, getExercisesOutputDir } from "@chess-os/db";
 
 export function generateTrainingExercises() {
   console.log("[exercises] chess-os training exercise generation (M5D)");
-  const projectRoot = findProjectRoot();
-  const gamesDir = resolve(projectRoot, "out", "games");
+  const gamesDir = resolve(getOutDir(), "games");
 
   if (!existsSync(gamesDir)) {
     throw new Error(`[exercises] no games found: ${gamesDir}`);
@@ -43,7 +28,7 @@ export function generateTrainingExercises() {
 
   console.log(`[exercises] processing ${gameDirs.length} game(s)${targetGameId ? ` (GAME_ID=${targetGameId})` : ""}`);
 
-  const aggregatedDir = resolve(projectRoot, "out", "datasets");
+  const aggregatedDir = resolve(getOutDir(), "datasets");
   mkdirSync(aggregatedDir, { recursive: true });
   const aggregatedPath = resolve(aggregatedDir, "training-exercises.jsonl");
   writeFileSync(aggregatedPath, "", "utf-8");

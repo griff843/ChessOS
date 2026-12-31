@@ -122,7 +122,7 @@ test.describe("M006 Coaching Memory", () => {
       await expect(page.getByText("Tactical Blunder").first()).toBeVisible({ timeout: 5_000 });
 
       // Verify the Train This Weakness CTA is present
-      await expect(page.getByRole("button", { name: /targeted training session/ })).toBeVisible();
+      await expect(page.getByRole("button", { name: /Train This Weakness/ })).toBeVisible();
     });
 
     test("layout does not overflow at 1280px", async ({ page }) => {

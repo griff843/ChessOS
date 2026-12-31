@@ -1,7 +1,8 @@
 import { test, expect } from "../fixtures";
 import { join } from "path";
+import { E2E_PGN_DIR } from "../e2e-paths";
 
-const EXISTING_PGN = join(process.cwd(), "data", "pgn", "game1.pgn");
+const EXISTING_PGN = join(E2E_PGN_DIR, "game1.pgn");
 
 test.describe("Import to session flow", () => {
   test("user can import, analyze, generate a session, and open training", async ({ page }) => {
@@ -11,7 +12,12 @@ test.describe("Import to session flow", () => {
     await expect(page.locator("h1")).toHaveText("Import & Analyze");
 
     const fileInput = page.locator('input[type="file"][name="files"]');
-    await fileInput.setInputFiles(EXISTING_PGN);
+    // A file chosen before the page is interactive is ignored, so choose until it takes.
+    await expect(async () => {
+      await fileInput.setInputFiles([]);
+      await fileInput.setInputFiles(EXISTING_PGN);
+      await expect(page.getByRole("button", { name: "Import selected PGNs" })).toBeEnabled({ timeout: 1_000 });
+    }).toPass({ timeout: 15_000 });
     await expect(page.locator("text=game1.pgn").first()).toBeVisible();
 
     await page.getByRole("button", { name: "Import selected PGNs" }).click();

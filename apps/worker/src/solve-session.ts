@@ -56,6 +56,7 @@ import {
 } from "@chess-os/chess-core";
 import { createEngine, measureMove, type AnalysisEngine, type MoveMeasurement } from "@chess-os/engine";
 import {
+  getOutDir,
   getSessionOutputDir,
   getProgressDir,
   getResultsOutputDir,
@@ -80,7 +81,7 @@ function findProjectRoot(): string {
  */
 function findLatestSessionId(): string | undefined {
   const projectRoot = findProjectRoot();
-  const sessionsDir = resolve(projectRoot, "out", "sessions");
+  const sessionsDir = resolve(getOutDir(), "sessions");
   if (!existsSync(sessionsDir)) return undefined;
 
   const entries = readdirSync(sessionsDir, { withFileTypes: true });
@@ -110,8 +111,7 @@ function findLatestSessionId(): string | undefined {
  */
 function loadExerciseCorpus(projectRoot: string): TrainingExercise[] {
   const corpusPath = resolve(
-    projectRoot,
-    "out",
+    getOutDir(),
     "datasets",
     "training-exercises.jsonl"
   );

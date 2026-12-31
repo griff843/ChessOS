@@ -1,8 +1,7 @@
 import { rename } from "fs/promises";
-import { join } from "path";
+import { E2E_PGN_DIR as PGN_DIR } from "../e2e-paths";
 import { test, expect } from "../fixtures";
 
-const PGN_DIR = join(__dirname, "..", "..", "data", "pgn");
 const PGN_BAK_DIR = `${PGN_DIR}.test-bak`;
 
 test.describe("Empty state tests", () => {
@@ -18,7 +17,7 @@ test.describe("Empty state tests", () => {
     await rename(PGN_DIR, PGN_BAK_DIR);
     try {
       await page.goto("/import");
-      await expect(page.locator("text=No PGN files found")).toBeVisible({ timeout: 10_000 });
+      await expect(page.getByText("No PGN files found", { exact: true })).toBeVisible({ timeout: 10_000 });
     } finally {
       await rename(PGN_BAK_DIR, PGN_DIR);
     }

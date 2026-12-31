@@ -1,6 +1,6 @@
 # Chess OS — Next Steps
 
-> **Last updated:** 2026-12-31 (M-EVAL-FIX-01 — engine score perspective and mate handling fixed)
+> **Last updated:** 2026-12-31 (M-E2E-01 — browser tests run on a fresh copy)
 > **Authority:** Prioritized queue of next sprint candidates. Update after each sprint.
 
 ---
@@ -74,10 +74,12 @@
 
 ---
 
+- [x] **M-DRILL-GRADING-01, M-CHESSCOM-01, M-E2E-01:** equal moves accepted in drills, one-button Chess.com import, self-contained browser tests — **COMPLETE**
+
 ## Next Sprint Queue (Prioritized)
 
-### 0. Regenerate artifacts after M-EVAL-FIX-01
-Re-import real games with corrected labels, then rebuild targets, exercises, sessions and the model.
+### 0. First real Chess.com run
+M-CHESSCOM-01 replaces the manual regeneration after M-EVAL-FIX-01. Run "Get my games" on `/import` on the owner's computer, which archives the old data and rebuilds sessions from real games. This is also the first test against the live Chess.com API.
 
 ### 1. Verify web app session execution
 Start dev server (`cd apps/web && npx next dev --webpack -p 3001`), load `/study/session-054cd81e`, confirm board shows White's perspective and exercises render correctly.

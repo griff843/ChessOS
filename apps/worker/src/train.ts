@@ -1,21 +1,7 @@
 import { resolve, dirname } from "path";
 import { existsSync } from "fs";
 import { runTrainPipeline } from "@chess-os/training";
-import { getAggregatedDatasetPath } from "@chess-os/db";
-
-function findProjectRoot(): string {
-  let dir = process.cwd();
-  while (true) {
-    const ws = resolve(dir, "pnpm-workspace.yaml");
-    try {
-      if (existsSync(ws)) return dir;
-    } catch {}
-    const parent = dirname(dir);
-    if (parent === dir) break;
-    dir = parent;
-  }
-  return process.cwd();
-}
+import { getOutDir, getAggregatedDatasetPath } from "@chess-os/db";
 
 export function runTrainingModel(datasetPath = process.env.DATASET_PATH ?? getAggregatedDatasetPath()) {
   console.log("[train] chess-os model training (M4C)");
@@ -24,7 +10,7 @@ export function runTrainingModel(datasetPath = process.env.DATASET_PATH ?? getAg
     throw new Error(`[train] dataset not found: ${datasetPath}`);
   }
 
-  const outputDir = resolve(findProjectRoot(), "out", "models");
+  const outputDir = resolve(getOutDir(), "models");
   const result = runTrainPipeline(datasetPath, outputDir);
 
   console.log("\n[train] == training complete ==");

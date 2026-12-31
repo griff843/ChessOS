@@ -4,7 +4,7 @@ import { join } from "path";
 
 const LOST_GAME_ID = "griff843_vs_Dinernur_2026.03.11";
 const NOT_LOST_GAME_ID = "game1";
-const SCREENSHOT_DIR = join(__dirname, "..", "..", "out", "audit-screenshots");
+const SCREENSHOT_DIR = join(OUT, "audit-screenshots");
 
 test.describe("Game Review — Coaching Review UI Audit", () => {
   // ── 1. Route loads successfully ───────────────────────────────────

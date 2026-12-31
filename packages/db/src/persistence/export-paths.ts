@@ -17,11 +17,21 @@ function findProjectRoot(): string {
 }
 
 /**
+ * Folder for everything Chess OS generates. Defaults to `<project-root>/out`;
+ * CHESS_OS_OUT_DIR points it elsewhere, which is how the browser tests keep
+ * away from real training data.
+ */
+export function getOutDir(): string {
+  const configured = process.env.CHESS_OS_OUT_DIR?.trim();
+  return configured ? resolve(configured) : resolve(findProjectRoot(), "out");
+}
+
+/**
  * Canonical output directory for a game's artifacts.
  * Resolves to `<project-root>/out/games/<gameId>/`.
  */
 export function getGameOutputDir(gameId: string): string {
-  return resolve(findProjectRoot(), "out", "games", gameId);
+  return resolve(getOutDir(), "games", gameId);
 }
 
 /**
@@ -57,7 +67,7 @@ export function getTrainingDatasetJsonlPath(gameId: string): string {
  * Resolves to `<project-root>/out/datasets/all-games.jsonl`.
  */
 export function getAggregatedDatasetPath(): string {
-  return resolve(findProjectRoot(), "out", "datasets", "all-games.jsonl");
+  return resolve(getOutDir(), "datasets", "all-games.jsonl");
 }
 
 /**
@@ -65,7 +75,7 @@ export function getAggregatedDatasetPath(): string {
  * Resolves to `<project-root>/out/intelligence/<gameId>/`.
  */
 export function getIntelligenceOutputDir(gameId: string): string {
-  return resolve(findProjectRoot(), "out", "intelligence", gameId);
+  return resolve(getOutDir(), "intelligence", gameId);
 }
 
 /**
@@ -73,7 +83,7 @@ export function getIntelligenceOutputDir(gameId: string): string {
  * Resolves to `<project-root>/out/models/`.
  */
 export function getModelsOutputDir(): string {
-  return resolve(findProjectRoot(), "out", "models");
+  return resolve(getOutDir(), "models");
 }
 
 /**
@@ -81,7 +91,7 @@ export function getModelsOutputDir(): string {
  * Resolves to `<project-root>/out/exercises/<gameId>/`.
  */
 export function getExercisesOutputDir(gameId: string): string {
-  return resolve(findProjectRoot(), "out", "exercises", gameId);
+  return resolve(getOutDir(), "exercises", gameId);
 }
 
 /**
@@ -89,7 +99,7 @@ export function getExercisesOutputDir(gameId: string): string {
  * Resolves to `<project-root>/out/sessions/<sessionId>/`.
  */
 export function getSessionOutputDir(sessionId: string): string {
-  return resolve(findProjectRoot(), "out", "sessions", sessionId);
+  return resolve(getOutDir(), "sessions", sessionId);
 }
 
 /**
@@ -97,7 +107,7 @@ export function getSessionOutputDir(sessionId: string): string {
  * Resolves to `<project-root>/out/progress/`.
  */
 export function getProgressDir(): string {
-  return resolve(findProjectRoot(), "out", "progress");
+  return resolve(getOutDir(), "progress");
 }
 
 /**
@@ -105,7 +115,7 @@ export function getProgressDir(): string {
  * Resolves to `<project-root>/out/results/<sessionId>/`.
  */
 export function getResultsOutputDir(sessionId: string): string {
-  return resolve(findProjectRoot(), "out", "results", sessionId);
+  return resolve(getOutDir(), "results", sessionId);
 }
 
 /**
@@ -113,7 +123,7 @@ export function getResultsOutputDir(sessionId: string): string {
  * Resolves to `<project-root>/out/dashboard/`.
  */
 export function getDashboardDir(): string {
-  return resolve(findProjectRoot(), "out", "dashboard");
+  return resolve(getOutDir(), "dashboard");
 }
 
 /**
@@ -121,7 +131,7 @@ export function getDashboardDir(): string {
  * Resolves to `<project-root>/out/coach/`.
  */
 export function getCoachDir(): string {
-  return resolve(findProjectRoot(), "out", "coach");
+  return resolve(getOutDir(), "coach");
 }
 
 /**
@@ -129,7 +139,7 @@ export function getCoachDir(): string {
  * Resolves to `<project-root>/out/curriculum/`.
  */
 export function getCurriculumDir(): string {
-  return resolve(findProjectRoot(), "out", "curriculum");
+  return resolve(getOutDir(), "curriculum");
 }
 
 /**
@@ -137,7 +147,7 @@ export function getCurriculumDir(): string {
  * Resolves to `<project-root>/out/learning/`.
  */
 export function getLearningDir(): string {
-  return resolve(findProjectRoot(), "out", "learning");
+  return resolve(getOutDir(), "learning");
 }
 
 /**
@@ -145,7 +155,7 @@ export function getLearningDir(): string {
  * Resolves to `<project-root>/out/concepts/`.
  */
 export function getConceptsDir(): string {
-  return resolve(findProjectRoot(), "out", "concepts");
+  return resolve(getOutDir(), "concepts");
 }
 
 /**
@@ -153,5 +163,5 @@ export function getConceptsDir(): string {
  * Resolves to `<project-root>/out/openings/`.
  */
 export function getOpeningsDir(): string {
-  return resolve(findProjectRoot(), "out", "openings");
+  return resolve(getOutDir(), "openings");
 }

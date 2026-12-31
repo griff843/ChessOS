@@ -11,21 +11,7 @@ import {
   DEFAULT_SEED,
 } from "@chess-os/training";
 import type { TrainingDatasetRow } from "@chess-os/training";
-import { getAggregatedDatasetPath, getModelsOutputDir } from "@chess-os/db";
-
-function findProjectRoot(): string {
-  let dir = process.cwd();
-  while (true) {
-    const ws = resolve(dir, "pnpm-workspace.yaml");
-    try {
-      if (existsSync(ws)) return dir;
-    } catch {}
-    const parent = dirname(dir);
-    if (parent === dir) break;
-    dir = parent;
-  }
-  return process.cwd();
-}
+import { getOutDir, getAggregatedDatasetPath, getModelsOutputDir } from "@chess-os/db";
 
 function getTarget(row: TrainingDatasetRow): number {
   return row.label === "best_or_ok" ? 0 : 1;
@@ -150,8 +136,7 @@ function main(): void {
   // ═══════════════════════════════════════════
   console.log(`\n[ablation] ── Part D: Critical Position Robustness ──`);
 
-  const projectRoot = findProjectRoot();
-  const gamesDir = resolve(projectRoot, "out", "games");
+  const gamesDir = resolve(getOutDir(), "games");
   const testGameIds = ["game11", "game14", "game4"];
 
   const gameRows = new Map<string, TrainingDatasetRow[]>();
