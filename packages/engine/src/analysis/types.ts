@@ -6,6 +6,7 @@ export interface EngineAnalysisRequest {
   multiPv?: number;
 }
 
+/** Raw engine output: scores are from the side to move's perspective (UCI). */
 export interface EngineLine {
   move: string;
   scoreCp?: number;
@@ -28,7 +29,10 @@ export interface AnalysisEngine {
  * Preserves all original snapshot fields, adds engine metadata.
  */
 export interface EvaluatedPosition extends PositionSnapshot {
+  /** White's perspective, capped at +/-1000. A forced mate scores the cap. */
   evalCp: number;
+  /** Moves to a forced mate, White's perspective (positive = White mates). */
+  mateIn?: number;
   depth: number;
   bestMove?: string;
   pv?: string[];

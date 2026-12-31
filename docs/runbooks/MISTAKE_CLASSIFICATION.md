@@ -32,14 +32,16 @@ White move: evalBefore - evalAfter
 
 Black move: evalAfter - evalBefore
 
-Then bucket that loss into calibrated bands (absorbing ~80cp tempo artifact):
+Both evals are from White's perspective, capped at +/-1000cp, with a forced mate scoring the cap.
+
+Then bucket that loss:
 
 | Label | Threshold |
 |-------|-----------|
-| best_or_ok | < 100cp |
-| inaccuracy | 100-199cp |
-| mistake | 200-349cp |
-| blunder | >= 350cp |
+| best_or_ok | < 50cp |
+| inaccuracy | 50-99cp |
+| mistake | 100-249cp |
+| blunder | >= 250cp |
 
 Rules
 

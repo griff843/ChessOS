@@ -23,7 +23,7 @@ pnpm exec agent-os doctor --strict
 pnpm exec agent-os board
 ```
 
-`pnpm verify` is the default Agent-OS verification command for ChessOS and delegates to `pnpm build`.
+`pnpm verify` is the default Agent-OS verification command for ChessOS and runs `pnpm build` and then the unit tests (`pnpm test:unit`).
 
 ## Clean state
 

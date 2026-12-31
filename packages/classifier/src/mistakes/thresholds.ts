@@ -1,21 +1,16 @@
 import type { MistakeLabel } from "./types";
 
 /**
- * Calibrated thresholds for mistake classification.
+ * Centipawn-loss thresholds for mistake classification.
  *
- * Engine eval includes a side-to-move tempo bonus (~35-40cp per side),
- * which inflates the raw swing by ~70-80cp for every move — even perfect
- * ones. These thresholds absorb that tempo artifact so only genuine
- * inaccuracies surface.
- *
- * Calibrated against depth-20 Stockfish on a well-played Ruy Lopez (40 plies):
- *   Raw swing range for "good" moves: 54-98cp  (median ≈ 80cp)
- *   With these thresholds: best_or_ok=33, inaccuracy=3, mistake=1, blunder=2
+ * Both evals are from White's perspective (see toWhiteScore in
+ * @chess-os/engine), so a perfect move loses about 0cp and these are plain
+ * centipawn losses: half a pawn, a pawn, two and a half pawns.
  */
 export const MISTAKE_THRESHOLDS = {
-  inaccuracy: 100,
-  mistake: 200,
-  blunder: 350,
+  inaccuracy: 50,
+  mistake: 100,
+  blunder: 250,
 } as const;
 
 /**

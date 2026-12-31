@@ -6,11 +6,12 @@
   "scripts": {
     "start": "node scripts/dev-web.mjs",
     "build": "pnpm -r build",
-    "verify": "pnpm build",
+    "verify": "pnpm build && pnpm test:unit",
     "dev:web": "node scripts/dev-web.mjs",
     "dev:worker": "pnpm --filter worker dev",
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",
+    "test:unit": "node scripts/test-unit.mjs",
     "test:e2e": "playwright test",
     "test:e2e:smoke": "playwright test tests/smoke",
     "test:e2e:headed": "playwright test --headed",
@@ -23,6 +24,7 @@
     "@agent-os/core": "file:vendor/agent-os/agent-os-core-0.1.0.tgz",
     "@playwright/test": "^1.58.2",
     "@types/node": "^25.3.5",
+    "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   },
   "dependencies": {

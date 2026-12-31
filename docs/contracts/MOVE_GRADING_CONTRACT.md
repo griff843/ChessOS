@@ -23,9 +23,8 @@ type GradingTier =
 | blunder | ≥ 300 | Severe loss, likely game-altering |
 | illegal | N/A | Failed move validation |
 
-Bands are tighter than classifier MISTAKE_THRESHOLDS (100/200/350) because
-user attempt grading compares directly against the best move with no
-side-to-move tempo artifact.
+Bands are separate from classifier MISTAKE_THRESHOLDS (50/100/250) so drill
+grading and game review can be tuned independently.
 
 ## Eval Loss Computation
 

@@ -1,6 +1,6 @@
 # Chess OS — Current System Status
 
-> **Last updated:** 2026-03-17 (M-UX-REDESIGN-01 — full UX audit + 11-item redesign; Wave 4 complete)
+> **Last updated:** 2026-12-31 (M-EVAL-FIX-01 — engine score perspective and mate handling fixed)
 > **Branch:** codex/m15-runtime-complete
 > **Authority:** This doc is the primary current-state truth source. Update after every sprint.
 
@@ -166,6 +166,7 @@ Top candidates:
 
 ## Open Gaps
 
+- **Artifacts generated before M-EVAL-FIX-01 (2026-12-31) have wrong mistake labels.** Re-run import, targets, exercises, sessions and model training; the F1=93.3% model result and `session-*` files above are not valid evidence.
 - demo-game-001 uses old flat row schema — skipped gracefully by schema guard; no longer crashes. Can be removed later or migrated to `tests/fixtures/`.
 - Web app session execution pending browser verification (`/study/session-054cd81e` — perspective fix active)
 - Mobile overflow on home and import pages — horizontal scroll still present; structural layout refactor deferred
