@@ -1,7 +1,7 @@
 import { createServer, type Server } from "http";
-import { readFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
 import { join } from "path";
-import { test, expect } from "../fixtures";
+import { test, expect, OUT } from "../fixtures";
 
 /** Stands in for Chess.com at the address playwright.config.ts gives the app. */
 const PORT = 4555;
@@ -65,6 +65,22 @@ test.describe("Get my Chess.com games", () => {
 
     await page.getByRole("button", { name: "Get my games" }).click();
     await expect(page.getByText("You're up to date. There are no new games.")).toBeVisible({ timeout: 15_000 });
+  });
+
+  test("a sync that stopped before building the session builds it next time", async ({ page, api, artifacts }) => {
+    const { engineReady } = (await api.call("loadImportOverview")) as { engineReady: boolean };
+    test.skip(!engineReady, "Analysis checks for Stockfish first.");
+    const status = await artifacts.readJson<object>("import/chesscom.json");
+    writeFileSync(
+      join(OUT, "import", "chesscom.json"),
+      JSON.stringify({ ...status, state: "working", sessionPending: true })
+    );
+
+    await page.goto("/import");
+    await expect(page.getByText(/This was interrupted/)).toBeVisible();
+    await page.getByRole("button", { name: "Get my games" }).click();
+    await expect(page.getByText("Your games are analyzed. Your training session is ready.")).toBeVisible({ timeout: 25_000 });
+    await expect(page.getByRole("link", { name: "Start training" })).toBeVisible();
   });
 
   test("the new game is listed", async ({ page, api }) => {
