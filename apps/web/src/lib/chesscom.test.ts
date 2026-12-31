@@ -38,17 +38,23 @@ before(async () => {
 after(() => server.close());
 
 test("first import takes the 60 most recent useful games", async () => {
-  const games = await downloadNewGames({ username: "Me", known: new Set(), since: null, apiUrl });
+  const { games, newestGameAt } = await downloadNewGames({ username: "Me", known: new Set(), since: null, apiUrl });
   assert.equal(games.length, 60);
+  assert.equal(newestGameAt?.getTime(), 303_000);
   assert.equal(games[0].fileName, "me_vs_Rival_303.pgn");
   assert.equal(games.at(-1)!.fileName, "me_vs_Rival_132.pgn");
   assert.ok(!games.some((g) => /_30[12]\.pgn$/.test(g.fileName)));
 });
 
-test("later imports only look at recent months and skip saved games", async () => {
+test("later imports only fetch games since the last one and skip saved games", async () => {
   requested.length = 0;
-  const games = await downloadNewGames({
-    username: "me", known: new Set(["me_vs_Rival_300.pgn"]), since: new Date("2026-12-05T00:00:00Z"), apiUrl,
+  const at = (day: string) => Date.parse(`2026-12-${day}T12:00:00Z`) / 1000;
+  // 398 was left out by the first import's limit, so it must stay out.
+  months["2026/12"] = [
+    game(398, { end_time: at("01") }), game(300, { end_time: at("05") }), game(303, { end_time: at("06") }),
+  ];
+  const { games } = await downloadNewGames({
+    username: "me", known: new Set(["me_vs_Rival_300.pgn"]), since: new Date("2026-12-05T12:00:00Z"), apiUrl,
   });
   assert.deepEqual(games.map((g) => g.fileName), ["me_vs_Rival_303.pgn"]);
   assert.deepEqual(requested, ["/player/me/games/archives", "/player/me/games/2026/12"]);

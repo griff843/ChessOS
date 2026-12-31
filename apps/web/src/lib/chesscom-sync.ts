@@ -44,9 +44,10 @@ export async function loadChessComStatus(): Promise<ChessComSyncStatus> {
 async function runSync(username: string, previous: ChessComSyncStatus): Promise<void> {
   const samePlayer = previous.username?.toLowerCase() === username.toLowerCase();
   const lastSyncedAt = samePlayer ? previous.lastSyncedAt : null;
+  const newestGameAt = samePlayer ? (previous.newestGameAt ?? null) : null;
   let status: ChessComSyncStatus = {
     username, state: "working", message: "Getting your games from Chess.com", newGames: 0,
-    sessionId: null, lastSyncedAt,
+    sessionId: null, lastSyncedAt, newestGameAt, sessionPending: previous.sessionPending,
   };
   const update = async (change: Partial<ChessComSyncStatus>) => {
     status = { ...status, ...change };
@@ -58,10 +59,10 @@ async function runSync(username: string, previous: ChessComSyncStatus): Promise<
     const startedAt = new Date().toISOString();
     const dir = getImportSourceDir();
     await mkdir(dir, { recursive: true });
-    const games = await downloadNewGames({
+    const { games, newestGameAt: newest } = await downloadNewGames({
       username,
       known: new Set(await readdir(dir)),
-      since: lastSyncedAt ? new Date(lastSyncedAt) : null,
+      since: newestGameAt ? new Date(newestGameAt) : null,
     });
     for (const game of games) {
       const target = join(dir, game.fileName);
@@ -69,13 +70,20 @@ async function runSync(username: string, previous: ChessComSyncStatus): Promise<
       await writeFile(`${target}.part`, game.pgn, "utf-8");
       await rename(`${target}.part`, target);
     }
-    await update({ newGames: games.length, lastSyncedAt: startedAt, message: "Looking for mistakes in your games" });
+    await update({
+      newGames: games.length,
+      lastSyncedAt: startedAt,
+      newestGameAt: newest?.toISOString() ?? newestGameAt,
+      // Saved before the analysis, so a stop at any later point is picked up next time.
+      sessionPending: true,
+      message: "Looking for mistakes in your games",
+    });
 
     const analysis = await runImportAnalysis();
     if (!analysis.success) throw new Error(analysis.message);
 
-    if (!analysis.didRun) {
-      await update({ state: "done", message: "You're up to date. There are no new games." });
+    if (!analysis.didRun && !previous.sessionPending) {
+      await update({ state: "done", sessionPending: false, message: "You're up to date. There are no new games." });
       return;
     }
 
@@ -87,6 +95,7 @@ async function runSync(username: string, previous: ChessComSyncStatus): Promise<
     if (!insights.success) console.warn(`[chesscom] insights not refreshed: ${insights.error}`);
     await update({
       state: "done",
+      sessionPending: false,
       sessionId: session.sessionId,
       message:
         games.length > 0
@@ -108,7 +117,7 @@ export async function startSync(username: string): Promise<boolean> {
   try {
     const previous = await loadChessComStatus();
     await save({ ...previous, username, state: "working", message: "Getting your games from Chess.com", sessionId: null,
-      lastSyncedAt: previous.username?.toLowerCase() === username.toLowerCase() ? previous.lastSyncedAt : null });
+      ...(previous.username?.toLowerCase() === username.toLowerCase() ? {} : { lastSyncedAt: null, newestGameAt: null }) });
     void runSync(username, previous).finally(() => {
       holder.__chessOsSyncActive = false;
     });

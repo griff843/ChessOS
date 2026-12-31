@@ -24,6 +24,12 @@ export interface DownloadedGame {
   pgn: string;
 }
 
+export interface DownloadResult {
+  games: DownloadedGame[];
+  /** When the most recent useful game ended, saved or not. Null when there was none. */
+  newestGameAt: Date | null;
+}
+
 export function isValidUsername(username: string): boolean {
   return /^[A-Za-z0-9_-]{2,50}$/.test(username);
 }
@@ -68,15 +74,17 @@ async function getJson<T>(url: string): Promise<T> {
 /**
  * Download games that aren't saved yet, newest first.
  *
- * @param known  File names already saved. With none, only the most recent games
- *               are fetched; otherwise everything since `since`.
+ * @param known  File names already saved.
+ * @param since  When the newest game from the last import ended. Null fetches
+ *               only the most recent games. This is a game's time, not the time
+ *               of the import, because Chess.com can list a game hours late.
  */
 export async function downloadNewGames(args: {
   username: string;
   known: Set<string>;
   since: Date | null;
   apiUrl?: string;
-}): Promise<DownloadedGame[]> {
+}): Promise<DownloadResult> {
   const api = args.apiUrl ?? process.env.CHESS_COM_API_URL ?? DEFAULT_API;
   const { archives } = await getJson<{ archives: string[] }>(
     `${api}/player/${args.username.toLowerCase()}/games/archives`
@@ -92,19 +100,21 @@ export async function downloadNewGames(args: {
 
   const downloaded: DownloadedGame[] = [];
   let seen = 0;
+  let newest = 0;
   for (const month of months) {
     if (seen >= limit || (sinceMonth && month < sinceMonth)) break;
     const { games } = await getJson<{ games: ChessComGame[] }>(
       `${api}/player/${args.username.toLowerCase()}/games/${month}`
     );
     for (const game of [...games].sort((a, b) => b.end_time - a.end_time)) {
-      if (seen >= limit) break;
+      if (seen >= limit || (args.since && game.end_time * 1000 < args.since.getTime())) break;
       if (!isUsefulGame(game)) continue;
       const fileName = gameFileName(game, args.username);
       if (!fileName) continue;
       seen += 1;
+      newest = Math.max(newest, game.end_time);
       if (!args.known.has(fileName)) downloaded.push({ fileName, pgn: game.pgn! });
     }
   }
-  return downloaded;
+  return { games: downloaded, newestGameAt: newest ? new Date(newest * 1000) : null };
 }

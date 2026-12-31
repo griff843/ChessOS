@@ -54,7 +54,7 @@ import type {
 import {
   validateMove,
 } from "@chess-os/chess-core";
-import { createEngine, measureMove, type AnalysisEngine } from "@chess-os/engine";
+import { createEngine, measureMove, type AnalysisEngine, type MoveMeasurement } from "@chess-os/engine";
 import {
   getOutDir,
   getSessionOutputDir,
@@ -237,8 +237,17 @@ async function main(): Promise<void> {
 
       const uci = validation.uci!;
       const isKnownMove = uci === exercise.bestMoveUci || uci === exercise.playedMoveUci;
-      const measured =
-        engine && !isKnownMove ? await measureMove(engine, exercise.fen, uci) : null;
+      let measured: MoveMeasurement | null = null;
+      if (engine && !isKnownMove) {
+        try {
+          measured = await measureMove(engine, exercise.fen, uci);
+        } catch {
+          // Answers are saved at the end, so a stuck engine must not end the session.
+          console.warn("  Stockfish stopped responding, so moves can't be checked from here on.");
+          await engine.quit?.().catch(() => {});
+          engine = null;
+        }
+      }
       attempt = gradeAttempt(exercise, i, validation.san!, uci, undefined, measured);
     }
 
