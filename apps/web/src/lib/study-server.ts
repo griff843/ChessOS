@@ -36,6 +36,7 @@ import type {
 } from "@chess-os/training";
 import { loadSession, loadExerciseProgress } from "./artifacts";
 import { OUT } from "./paths";
+import { checkMove } from "./move-checker";
 import { safeParseJsonl } from "./safe-parse";
 import type { StudySession } from "./types";
 import type { GradeResult, CompletionResult } from "./study-types";
@@ -104,11 +105,11 @@ export async function loadStudySession(
 
 // â”€â”€ Move Validation & Grading â”€â”€
 
-export function validateAndGradeMove(
+export async function validateAndGradeMove(
   exercise: EnrichedExercise,
   index: number,
   moveInput: string
-): GradeResult {
+): Promise<GradeResult> {
   // Step 1: Validate move
   const validation = validateMove(exercise.fen, moveInput);
   if (!validation.valid || !validation.san || !validation.uci) {
@@ -119,12 +120,20 @@ export function validateAndGradeMove(
     };
   }
 
-  // Step 2: Grade using canonical engine logic
+  // Step 2: The best move and the original game move have known scores.
+  // Anything else has to be checked, because it may be just as good.
+  const isKnownMove =
+    validation.uci === exercise.bestMoveUci || validation.uci === exercise.playedMoveUci;
+  const measured = isKnownMove ? null : await checkMove(exercise.fen, validation.uci);
+
+  // Step 3: Grade using canonical engine logic
   const attempt = gradeAttempt(
     exercise,
     index,
     validation.san,
-    validation.uci
+    validation.uci,
+    undefined,
+    measured
   );
 
   return {

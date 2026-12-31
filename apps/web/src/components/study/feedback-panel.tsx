@@ -18,8 +18,8 @@ const tierConfig: Record<
   string,
   { label: string; color: string; bgColor: string; icon: "check" | "warn" | "x" }
 > = {
-  exact: { label: "Exact Match", color: "text-success", bgColor: "bg-success-muted border-success/20", icon: "check" },
-  acceptable: { label: "Acceptable", color: "text-info", bgColor: "bg-info-muted border-info/20", icon: "check" },
+  exact: { label: "Best move", color: "text-success", bgColor: "bg-success-muted border-success/20", icon: "check" },
+  acceptable: { label: "Correct, just as good", color: "text-info", bgColor: "bg-info-muted border-info/20", icon: "check" },
   inaccuracy: { label: "Inaccuracy", color: "text-warning", bgColor: "bg-warning-muted border-warning/20", icon: "warn" },
   mistake: { label: "Mistake", color: "text-danger", bgColor: "bg-danger-muted border-danger/20", icon: "x" },
   blunder: { label: "Blunder", color: "text-danger", bgColor: "bg-danger-muted border-danger/20", icon: "x" },
@@ -55,6 +55,12 @@ export function FeedbackPanel({
           </span>
         )}
       </div>
+
+      {attempt.gradingTier === "inaccuracy" && attempt.evalLossCp === null && (
+        <p className="mt-2 text-xs text-text-secondary">
+          Not checked: Stockfish isn&apos;t available, so this move could be fine.
+        </p>
+      )}
 
       <div className="mt-3 flex items-center gap-3">
         <div className="rounded-lg bg-surface px-3 py-2">

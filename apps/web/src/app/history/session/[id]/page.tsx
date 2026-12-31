@@ -55,9 +55,14 @@ export default async function HistorySessionPage({
       const theme = exercise?.lessonCategory ?? fallback?.lessonCategory ?? "tactical_miss";
       const coaching = buildCoachingInsight({
         position: exercise?.fen ?? fallback?.fen ?? "",
-        engineEvaluation: exercise?.evalBefore ?? null,
+        engineEvaluation: !exercise
+          ? null
+          : exercise.sideToMove === "white"
+            ? exercise.evalBefore
+            : -exercise.evalBefore,
         bestMove: exercise?.bestMoveSan ?? fallback?.bestMoveSan ?? "-",
         userMove: result.userMoveSan ?? "(not recorded)",
+        isCorrect: result.result === "correct",
         theme,
         reasonCodes: exercise?.reasonCodes,
       });

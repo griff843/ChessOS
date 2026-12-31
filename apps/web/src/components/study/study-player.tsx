@@ -231,6 +231,7 @@ export function StudyPlayer({ sessionId, exercises }: StudyPlayerProps) {
               engineEvaluation: currentExercise.engineEvaluation,
               bestMove: attempt.engineMove,
               userMove: attempt.userMove,
+              isCorrect: attempt.isCorrect,
               theme:
                 currentExercise.patternCategory ?? currentExercise.lessonCategory,
               reasonCodes: currentExercise.reasonCodes,

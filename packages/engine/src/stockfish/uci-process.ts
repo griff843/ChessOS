@@ -27,12 +27,22 @@ export class UciStockfishEngine implements AnalysisEngine {
       stdio: ["pipe", "pipe", "pipe"],
     });
 
-    this.process.on("error", (err) => {
-      throw new Error(`[engine] Stockfish process error: ${err.message}`);
+    // Reject instead of throwing inside the event handler, which would take
+    // down the whole process (including the web server).
+    const spawnFailed = new Promise<never>((_, reject) => {
+      this.process!.once("error", (err) => {
+        this.process = null;
+        reject(new Error(`[engine] Stockfish process error: ${err.message}`));
+      });
     });
+    spawnFailed.catch(() => {});
+    this.process.stdin!.on("error", () => {});
 
     // UCI handshake
-    await this.sendAndWait("uci", "uciok", UCI_TIMEOUT_MS);
+    await Promise.race([
+      this.sendAndWait("uci", "uciok", UCI_TIMEOUT_MS),
+      spawnFailed,
+    ]);
     await this.sendAndWait("isready", "readyok", UCI_TIMEOUT_MS);
   }
 
@@ -48,7 +58,9 @@ export class UciStockfishEngine implements AnalysisEngine {
 
     // Start analysis and collect all output until bestmove
     const lines = await this.sendAndWait(
-      `go depth ${depth}`,
+      input.searchMoves?.length
+        ? `go depth ${depth} searchmoves ${input.searchMoves.join(" ")}`
+        : `go depth ${depth}`,
       "bestmove",
       GO_TIMEOUT_MS
     );

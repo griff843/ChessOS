@@ -84,7 +84,8 @@ export async function loadSessionData(
         difficultyEstimate: ex.difficultyEstimate,
         playedMoveSan: ex.playedMoveSan,
         bestMoveSan: ex.bestMoveSan,
-        engineEvaluation: ex.evalBefore,
+        // Stored scores are White's; coaching text talks to the player.
+        engineEvaluation: ex.sideToMove === "white" ? ex.evalBefore : -ex.evalBefore,
         evalSwingCp: ex.evalSwing,
         gameId: ex.gameId,
         ply: ex.ply,

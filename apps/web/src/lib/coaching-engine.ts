@@ -6,9 +6,12 @@ import {
 
 export interface CoachingEngineInput {
   position: string;
+  /** Score before the move, from the player's own perspective. */
   engineEvaluation: number | null;
   bestMove: string;
   userMove: string;
+  /** True when the move was right, including moves as good as the best one. */
+  isCorrect?: boolean;
   theme: string;
   reasonCodes?: string[];
 }
@@ -117,6 +120,12 @@ function describeEval(engineEvaluation: number | null, position: string): string
   return "The position was balanced enough that one tactical detail changed the assessment.";
 }
 
+function describeMove(input: CoachingEngineInput): string {
+  if (input.userMove === input.bestMove) return `You found the coach move, ${input.bestMove}.`;
+  if (input.isCorrect) return `${input.userMove} is as good as the coach move, ${input.bestMove}.`;
+  return `The coach move was ${input.bestMove}, not ${input.userMove}.`;
+}
+
 export function buildCoachingInsight(
   input: CoachingEngineInput
 ): MoveCoachingInsight {
@@ -126,7 +135,7 @@ export function buildCoachingInsight(
   return {
     explanation:
       `${describeEval(input.engineEvaluation, input.position)} ${entry.coachingText} ` +
-      `The coach move was ${input.bestMove}, not ${input.userMove}.`,
+      describeMove(input),
     hint1: formatHint(entry.hintTemplates[0], input),
     hint2: formatHint(entry.hintTemplates[1], input),
     pattern: entry.name,
