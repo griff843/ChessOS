@@ -13,6 +13,22 @@ The page shows:
 - the canonical pipeline stages
 - links into Sessions, Dashboard, and Coach
 
+## Chess.com Games
+
+Enter a Chess.com username and press `Get my games`. In one go this:
+
+1. downloads new games from Chess.com's public API into the PGN folder (the last 60 the first time, then only games since the last run; bullet and variants are skipped)
+2. analyzes games that haven't been analyzed yet, at depth 14
+3. builds a training session and refreshes Dashboard, Coach and Curriculum
+
+It runs in the background, so other pages stay usable. If the server stops partway, press the button again: finished games are kept. Progress is stored in `out/import/chesscom.json`.
+
+Sixty games take roughly 6 to 20 minutes, depending on the computer. Later runs take a few seconds per new game.
+
+## Data From Before the Scoring Fix
+
+Analyses record how they were scored in `out/games/<game>/analysis-meta.json`. When none of the stored games have that file, the data predates the scoring fix and its mistake labels are unreliable. The next analysis moves everything built on it (sessions, progress, insights) to `out/archive/<time>-before-scoring-fix/` and starts fresh. Nothing is deleted, and repertoire drill history stays in place. To go back, stop the app and move the folders back into `out/`.
+
 ## PGN Intake
 
 Default folder:
@@ -27,7 +43,7 @@ Behavior:
 
 ## In-App Analysis
 
-Use the `Analyze PGNs` button on `/import`.
+Use the `Analyze PGNs` button on `/import`. Games already analyzed with the same settings are reused.
 
 The app runs these worker scripts locally:
 

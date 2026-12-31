@@ -25,6 +25,8 @@ export interface CriticalPosition {
   perspective: ExercisePerspective;
   fen: string;
   evalCp: number;
+  /** Centipawns the mover lost with the move played. */
+  swingCp?: number;
   phase: GamePhase;
   predictedRisk: number;
   predictedClass: number;

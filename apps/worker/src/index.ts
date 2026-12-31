@@ -11,7 +11,9 @@ import {
   exportTrainingDataset,
   exportTrainingDatasetJsonl,
   getAggregatedDatasetPath,
+  hashPgn,
   initJsonlFile,
+  writeAnalysisMeta,
   appendJsonlRows,
 } from "@chess-os/db";
 import {
@@ -96,6 +98,13 @@ export async function processSingleGame(
 
   const jsonPath = exportTrainingDataset({ gameId, dataset: datasetArtifact });
   const jsonlPath = exportTrainingDatasetJsonl({ gameId, rows });
+  writeAnalysisMeta(gameId, {
+    engineMode: mode,
+    depth,
+    pgnHash: hashPgn(pgn),
+    heroColor,
+    positions: evaluated.length,
+  });
   console.log(`[worker] stage 6 complete: ${rows.length} rows -> ${jsonPath}`);
   console.log(`[worker] jsonl -> ${jsonlPath}`);
 

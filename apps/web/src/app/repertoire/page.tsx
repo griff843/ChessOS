@@ -176,8 +176,8 @@ export default async function RepertoirePage({
         <div className="mb-6 grid gap-6 lg:grid-cols-2">
           <SectionCard title="Lines Due for Drill" subtitle="Sorted by recall urgency">
             <div className="space-y-3">
-              {drillQueue.entries.slice(0, 5).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {drillQueue.entries.slice(0, 5).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
@@ -236,8 +236,8 @@ export default async function RepertoirePage({
         <div className="mb-6 grid gap-6 lg:grid-cols-2">
           <SectionCard title="Fragile Lines" subtitle="Lines showing signs of recall decay">
             <div className="space-y-3">
-              {drillMemory.fragileLines.slice(0, 5).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {drillMemory.fragileLines.slice(0, 5).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
@@ -261,8 +261,8 @@ export default async function RepertoirePage({
 
           <SectionCard title="Strong Lines" subtitle="Lines with solid, stable recall">
             <div className="space-y-3">
-              {drillMemory.strongestLines.slice(0, 5).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {drillMemory.strongestLines.slice(0, 5).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                   <p className="mt-1 text-xs text-text-muted">
                     Recall {Math.round(entry.recallConfidence * 100)}% &middot; stability{" "}

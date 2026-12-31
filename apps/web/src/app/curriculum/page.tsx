@@ -322,8 +322,8 @@ export default async function CurriculumPage() {
 
           <SectionCard title="First Bad Moments" subtitle="Where the repertoire actually starts to fail">
             <div className="space-y-3">
-              {repertoireTransferCoaching.fragileLines.slice(0, 4).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {repertoireTransferCoaching.fragileLines.slice(0, 4).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                   <p className="mt-1 text-xs text-text-muted">
                     Ply {entry.firstBadMomentPly ?? "?"}{entry.firstBadMomentMove ? ` with ${entry.firstBadMomentMove}` : ""}: {entry.firstBadMomentReason}
@@ -338,8 +338,8 @@ export default async function CurriculumPage() {
         <div className="mb-6 grid gap-6 lg:grid-cols-2">
           <SectionCard title="Drill Memory Plan" subtitle="Which repertoire lines need spaced review next">
             <div className="space-y-3">
-              {plan.repertoireDrillFocuses.slice(0, 4).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {plan.repertoireDrillFocuses.slice(0, 4).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                     <Badge variant="warning">Urgency {entry.urgency.toFixed(2)}</Badge>
@@ -352,8 +352,8 @@ export default async function CurriculumPage() {
 
           <SectionCard title="Stable Drill Lines" subtitle="Lines you can safely deprioritize for now">
             <div className="space-y-3">
-              {repertoireDrillQueue.strongestLines.slice(0, 4).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {repertoireDrillQueue.strongestLines.slice(0, 4).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                   <p className="mt-1 text-xs text-text-muted">Recall confidence {Math.round(entry.recallConfidence * 100)}% · stability {Math.round(entry.stabilityScore * 100)}%</p>
                 </div>

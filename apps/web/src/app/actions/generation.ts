@@ -61,6 +61,8 @@ import {
   deriveObjectivePortfolio,
   determineTrendDirections,
   extractTrendWeights,
+  inferHeroColorForGame,
+  parsePgnHeaders,
   formatConceptGraphMd,
   formatConceptStateMd,
   formatInterventionEffectivenessMd,
@@ -114,6 +116,7 @@ import {
   loadRepertoireDrillSessionsRaw,
   OUT,
 } from "@/lib/generation-server";
+import { getPgnDir } from "@/lib/paths";
 
 export interface GenerateSessionResult {
   success: boolean;
@@ -251,25 +254,30 @@ function deriveInterventionStartedAt(
 interface PgnOpeningSource {
   gameId: string;
   moves: string[];
-  result: "1-0" | "0-1" | "1/2-1/2" | "*";
+  /** From the player's side of the board. */
+  result: "win" | "loss" | "draw" | "unknown";
 }
 
-function parsePgnResult(raw: string): PgnOpeningSource["result"] {
+type PgnResult = "1-0" | "0-1" | "1/2-1/2" | "*";
+
+function parsePgnResult(raw: string): PgnResult {
   const match = raw.match(/^\[Result\s+"([^"]+)"\]/m);
   const value = match?.[1];
   if (value === "1-0" || value === "0-1" || value === "1/2-1/2") return value;
   return "*";
 }
 
-function toSourceGameResult(result: PgnOpeningSource["result"]): "win" | "loss" | "draw" | "unknown" {
-  if (result === "1-0") return "win";
-  if (result === "0-1") return "loss";
+function toSourceGameResult(
+  result: PgnResult,
+  heroColor: "white" | "black" | null
+): PgnOpeningSource["result"] {
   if (result === "1/2-1/2") return "draw";
-  return "unknown";
+  if (result === "*" || !heroColor) return "unknown";
+  return (result === "1-0") === (heroColor === "white") ? "win" : "loss";
 }
 
 async function loadPgnOpeningSources(): Promise<PgnOpeningSource[]> {
-  const pgnDir = join(process.cwd(), "data", "pgn");
+  const pgnDir = getPgnDir();
   try {
     const entries = await readdir(pgnDir, { withFileTypes: true });
     const files = entries.filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === ".pgn");
@@ -278,7 +286,12 @@ async function loadPgnOpeningSources(): Promise<PgnOpeningSource[]> {
       const gameId = basename(file.name, extname(file.name));
       const raw = await readFile(join(pgnDir, file.name), "utf-8");
       const moves = parsePgnMoves(raw).map((entry) => entry.move);
-      sources.push({ gameId, moves, result: parsePgnResult(raw) });
+      const heroColor = inferHeroColorForGame({
+        gameId,
+        headers: parsePgnHeaders(raw),
+        preferredPlayerName: process.env.CHESS_OS_PLAYER_NAME ?? null,
+      });
+      sources.push({ gameId, moves, result: toSourceGameResult(parsePgnResult(raw), heroColor) });
     }
     return sources.sort((a, b) => a.gameId.localeCompare(b.gameId));
   } catch {
@@ -320,7 +333,7 @@ async function buildProductIntelligenceArtifacts(args: {
     sourceGames: openingSources.map((source) => ({
       sourceGameId: source.gameId,
       sourceMoves: source.moves,
-      sourceResult: toSourceGameResult(source.result),
+      sourceResult: source.result,
     })),
     classifications,
     openingMistakes: openingArtifacts.mistakes,

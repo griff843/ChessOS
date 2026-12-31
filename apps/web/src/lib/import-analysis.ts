@@ -1,9 +1,10 @@
 import { mkdir, readdir, readFile, stat, writeFile } from "fs/promises";
 import { existsSync } from "fs";
 import { basename, extname, join, relative, resolve } from "path";
+import { readCurrentAnalysis } from "@chess-os/db";
 import { findStockfish } from "@/lib/stockfish";
 import { loadJsonSafe } from "./safe-parse";
-import { ROOT, OUT } from "./paths";
+import { ROOT, OUT, getPgnDir } from "./paths";
 import type {
   ImportAnalysisOverview,
   ImportAnalysisStatus,
@@ -15,7 +16,6 @@ import type {
 const IMPORT_DIR = join(OUT, "import");
 const STATUS_PATH = join(IMPORT_DIR, "analysis-status.json");
 const LOG_PATH = join(IMPORT_DIR, "analysis.log");
-const DEFAULT_PGN_DIR = join(ROOT, "data", "pgn");
 
 const PIPELINE_STEP_TEMPLATE: Array<Pick<ImportPipelineStep, "key" | "label">> = [
   { key: "discover", label: "PGNs found" },
@@ -68,7 +68,8 @@ async function listPgnFiles(sourceDir: string): Promise<PgnFileDescriptor[]> {
           const fileStat = await stat(absolutePath);
           const gameId = basename(entry.name, extname(entry.name));
           const datasetPath = join(OUT, "games", gameId, "training-dataset.json");
-          const analyzed = existsSync(datasetPath);
+          // Analyses made before the scoring fix count as not analyzed.
+          const analyzed = readCurrentAnalysis(gameId) !== null;
           return {
             name: entry.name,
             absolutePath,
@@ -136,9 +137,19 @@ async function buildSummary(files: PgnFileDescriptor[]) {
   };
 }
 
+// Shared across module copies, so pages can tell a live run from one that died with the server.
+const activity = globalThis as typeof globalThis & { __chessOsAnalysisActive?: boolean };
+
+export function isAnalysisActive(): boolean {
+  return activity.__chessOsAnalysisActive === true;
+}
+
+export function setAnalysisActive(active: boolean): void {
+  activity.__chessOsAnalysisActive = active;
+}
+
 export function getImportSourceDir(): string {
-  const configured = process.env.PGN_DIR?.trim();
-  return configured ? resolve(configured) : DEFAULT_PGN_DIR;
+  return getPgnDir();
 }
 
 export function getImportStatusPath(): string {
@@ -230,9 +241,9 @@ export async function getImportAnalysisOverview(): Promise<ImportAnalysisOvervie
       ? "idle"
       : pipelineComplete
         ? "complete"
-        : lastAnalysis?.status === "running"
+        : lastAnalysis?.status === "running" && isAnalysisActive()
           ? "running"
-          : lastAnalysis?.status === "failed"
+          : lastAnalysis?.status === "failed" || lastAnalysis?.status === "running"
             ? "failed"
             : "ready";
 
@@ -244,7 +255,7 @@ export async function getImportAnalysisOverview(): Promise<ImportAnalysisOvervie
         : status === "running"
           ? "Analysis is running locally. Keep this tab open until it finishes."
           : status === "failed"
-            ? "Fix the pipeline issue and retry analysis."
+            ? lastAnalysis?.error ?? "The last analysis was interrupted. Run it again; finished games are kept."
             : "Your training artifacts are ready. Generate a session or open Dashboard and Coach.";
 
   return {

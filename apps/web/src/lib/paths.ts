@@ -1,4 +1,4 @@
-import { join } from "path";
+import { join, resolve } from "path";
 
 function getProjectRoot(): string {
   let dir = process.cwd();
@@ -16,3 +16,9 @@ function getProjectRoot(): string {
 
 export const ROOT = getProjectRoot();
 export const OUT = join(ROOT, "out");
+
+/** Folder with the games to learn from. PGN_DIR overrides it. */
+export function getPgnDir(): string {
+  const configured = process.env.PGN_DIR?.trim();
+  return configured ? resolve(configured) : join(ROOT, "data", "pgn");
+}

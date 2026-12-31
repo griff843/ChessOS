@@ -1,18 +1,23 @@
 import { PageHeader } from "@/components/layout/page-header";
+import { ChessComSync } from "@/components/import/chesscom-sync";
 import { ImportAnalyzePanel } from "@/components/import/import-analyze-panel";
 import { loadImportOverview, loadRepertoireRepairOutcomes, loadRepertoireRepairQueue } from "@/lib/artifacts";
 import { SectionCard } from "@/components/ui/section-card";
 import { Badge } from "@/components/ui/badge";
 import { loadImportResults } from "@/lib/import-results";
+import { loadChessComStatus } from "@/lib/chesscom-sync";
+import { hasLegacyAnalysis } from "@/lib/legacy-archive";
 
 export const dynamic = "force-dynamic";
 
 export default async function ImportPage() {
-  const [overview, results, repairQueue, repairOutcomes] = await Promise.all([
+  const [overview, results, repairQueue, repairOutcomes, chessCom, willArchive] = await Promise.all([
     loadImportOverview(),
     loadImportResults(),
     loadRepertoireRepairQueue(),
     loadRepertoireRepairOutcomes(),
+    loadChessComStatus(),
+    hasLegacyAnalysis(),
   ]);
 
   return (
@@ -21,6 +26,7 @@ export default async function ImportPage() {
         title="Import & Analyze"
         subtitle="Turn local PGN files into training signals, then hand off directly into study."
       />
+      <ChessComSync initial={chessCom} willArchive={willArchive} />
       <ImportAnalyzePanel overview={overview} results={results} repairQueue={repairQueue} />
       {repairOutcomes && (
         <div className="mt-6">

@@ -54,20 +54,21 @@ interface TrainingTargetsResult {
 
 1. All positions with `actualLabel` in `{inaccuracy, mistake, blunder}` are candidates
 2. Positions with `actualLabel === "best_or_ok"` qualify only if `predictedRisk >= 0.4`
-3. Candidates are ranked by `targetPriority` descending
-4. Top N selected (default N = 10)
+3. Errors that cost less than 3 points of win chance are skipped
+4. Candidates are ranked by `targetPriority` descending
+5. Top N selected (default N = 10). When `heroColor` is known, each side gets its own top N
 
 ## Priority Formula
 
 ```
 targetPriority =
-    criticalityScore × 0.40
-  + labelSeverity    × 0.35
-  + evalTension      × 0.15
+    criticalityScore × 0.20
+  + costSeverity     × 0.60
+  + evalTension      × 0.10
   + phaseWeight      × 0.10
 ```
 
-Label severity: blunder=1.0, mistake=0.7, inaccuracy=0.4, best_or_ok=0.1
+Cost severity: win chance lost by the move, in points, divided by 40 and capped at 1. `priorityFactors.labelSeverityComponent` holds this component. Positions without a stored move score fall back to blunder=1.0, mistake=0.7, inaccuracy=0.4, best_or_ok=0.1.
 
 ## Production Scoring
 

@@ -2,6 +2,14 @@ import type { ChessColor } from "@chess-os/chess-core";
 import type { EngineLine } from "./analysis/types";
 
 /**
+ * Bump when the meaning of stored scores changes, so analyses made under the
+ * old rules are redone instead of mixed with new ones.
+ *   1: side-to-move scores stored as White's (wrong), mate stored as 0
+ *   2: White's perspective, capped, mate scores the cap
+ */
+export const SCORE_VERSION = 2;
+
+/**
  * Evals are capped at +/-10 pawns, and a forced mate scores exactly the cap.
  *
  * Beyond this the game is decided, so the cap stops one missed mate from

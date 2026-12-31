@@ -27,7 +27,7 @@ const DEFAULT_TOP_N = 10;
  *
  * @param rows        All dataset rows for the game
  * @param treeParams  Config B tree params (trained without moverIsBlack)
- * @param topN        Maximum number of targets to return
+ * @param topN        Maximum number of targets to return (per side when the player's color is known)
  */
 export function buildGameTrainingTargets(
   rows: TrainingDatasetRow[],
@@ -80,6 +80,7 @@ export function buildGameTrainingTargets(
       perspective: row.perspective,
       fen: row.fen,
       evalCp: row.evalCp,
+      swingCp: row.swingCp,
       phase: row.phase,
       predictedRisk,
       predictedClass,

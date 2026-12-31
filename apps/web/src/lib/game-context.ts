@@ -2,7 +2,7 @@ import { readFile, readdir, stat } from "fs/promises";
 import { basename, extname, join } from "path";
 import type { ChessColor } from "@chess-os/chess-core";
 import { inferHeroColorForGame } from "@chess-os/training";
-import { ROOT, OUT } from "./paths";
+import { OUT, getPgnDir } from "./paths";
 
 export interface GameContext {
   gameId: string;
@@ -98,7 +98,7 @@ export async function loadGameContext(gameId: string): Promise<GameContext> {
   };
 
   // Load PGN headers
-  const pgnDir = join(ROOT, "data", "pgn");
+  const pgnDir = getPgnDir();
   try {
     const entries = await readdir(pgnDir, { withFileTypes: true });
     for (const entry of entries) {
