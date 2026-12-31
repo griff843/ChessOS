@@ -62,14 +62,25 @@ async function loadFacts(gameId: string, pgnPath: string): Promise<GameFacts | n
     heroColor: analysis.heroColor,
     rows: dataset.data.rows,
   });
-  await atomicWriteFile(
-    path,
-    JSON.stringify({ version: FACTS_VERSION, analyzedAt: analysis.analyzedAt, facts } satisfies SavedFacts)
-  );
+  const saving: SavedFacts = { version: FACTS_VERSION, analyzedAt: analysis.analyzedAt, facts };
+  // The file only saves time, so failing to write it must not lose the game.
+  await atomicWriteFile(path, JSON.stringify(saving)).catch((error) => {
+    console.warn(`[practice] ${gameId} not cached: ${error instanceof Error ? error.message : error}`);
+  });
   return facts;
 }
 
-async function loadAllFacts(): Promise<GameFacts[]> {
+// Kept on globalThis because Next can load this module more than once.
+const holder = globalThis as typeof globalThis & { __chessOsFactsLoad?: Promise<GameFacts[]> };
+
+/** Requests that overlap share one load, so they don't write the same files at once. */
+function loadAllFacts(): Promise<GameFacts[]> {
+  return (holder.__chessOsFactsLoad ??= readAllFacts().finally(() => {
+    holder.__chessOsFactsLoad = undefined;
+  }));
+}
+
+async function readAllFacts(): Promise<GameFacts[]> {
   const dir = getPgnDir();
   const files = (await readdir(dir).catch(() => [])).filter((name) => extname(name).toLowerCase() === ".pgn");
   const games: GameFacts[] = [];
