@@ -17,12 +17,18 @@ import {
   Upload,
   Swords,
   BookOpen,
+  ShieldCheck,
+  Trophy,
+  ClipboardList,
   Menu,
   X,
 } from "lucide-react";
 
 const primaryNavItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/safety", label: "Safety check", icon: ShieldCheck },
+  { href: "/win-it", label: "Win it from here", icon: Trophy },
+  { href: "/report", label: "Report card", icon: ClipboardList },
   { href: "/games", label: "Games", icon: Swords },
   { href: "/coach", label: "Coach", icon: GraduationCap },
   { href: "/repertoire", label: "Repertoire", icon: BookOpen },

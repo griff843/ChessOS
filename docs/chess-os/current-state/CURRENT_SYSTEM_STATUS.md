@@ -1,6 +1,6 @@
 # Chess OS — Current System Status
 
-> **Last updated:** 2026-12-31 (M-E2E-01 — browser tests run on a fresh copy)
+> **Last updated:** 2026-12-31 (M-PRACTICE-01 — safety check, Win it from here, report card)
 > **Branch:** codex/m15-runtime-complete
 > **Authority:** This doc is the primary current-state truth source. Update after every sprint.
 
@@ -30,7 +30,7 @@ The core pipeline (M1–M9) is fully operational. The web application (M10–M12
 - Game review: unified CoachingReview surface, static board, game context loader
 - Opening branch repair UI, repertoire drill console
 - Coach overview panel, coaching memory summary
-- E2E test suite (Playwright, 240 tests, self-contained test data)
+- E2E test suite (Playwright, 251 tests, self-contained test data)
 - Data integrity: safe-parse, validators, atomic writes
 - Strategic intelligence: pattern library, readiness forecast, composition rationale
 
@@ -120,6 +120,12 @@ The core pipeline (M1–M9) is fully operational. The web application (M10–M12
 - **M-DRILL-GRADING-01:** drills check any move with Stockfish, so a move as good as the engine's choice is correct
 - **M-CHESSCOM-01:** "Get my games" on `/import` downloads Chess.com games, analyzes them and builds a session. Data made before M-EVAL-FIX-01 moves to `out/archive/` on the first run; nothing is deleted. The live Chess.com download has not been run yet, only a stand-in server
 - **M-E2E-01:** browser tests build their own data in `.e2e/` from `tests/seed/`, and no longer read or rename anything in `out/` or `data/pgn/`
+
+---
+
+### Practice (M-PRACTICE-01) — Complete
+- `/safety`, `/win-it` and `/report`, built from the player's own analyzed games. Rules and files: `docs/runbooks/PRACTICE.md`
+- Time per move needs the clock times in Chess.com's PGNs, which have only been tested with made-up ones
 
 ---
 

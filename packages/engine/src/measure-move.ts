@@ -9,6 +9,10 @@ export interface MoveMeasurement {
   bestCp: number;
   /** Score after the given move, from the mover's perspective. */
   moveCp: number;
+  /** The engine's first choice, in UCI. */
+  bestMove: string;
+  /** The opponent's best answer to the given move, in UCI. Null when the game is over. */
+  reply: string | null;
 }
 
 // The engine already reports from the mover's side; this applies the shared cap and mate rules.
@@ -29,5 +33,10 @@ export async function measureMove(
   const best = await engine.analyzePosition({ fen, depth });
   const moveOnly = await engine.analyzePosition({ fen, depth, searchMoves: [moveUci] });
   const moveCp = moverScore(moveOnly.bestLine);
-  return { bestCp: Math.max(moverScore(best.bestLine), moveCp), moveCp };
+  return {
+    bestCp: Math.max(moverScore(best.bestLine), moveCp),
+    moveCp,
+    bestMove: best.bestLine.move,
+    reply: moveOnly.bestLine.pv?.[1] ?? null,
+  };
 }

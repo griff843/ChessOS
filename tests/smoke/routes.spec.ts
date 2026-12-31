@@ -4,6 +4,9 @@ test.describe("Route smoke tests", () => {
   const routes = [
     { path: "/", heading: /Dashboard|Welcome to Chess OS/ },
     { path: "/import", heading: "Import & Analyze" },
+    { path: "/safety", heading: "Safety check" },
+    { path: "/win-it", heading: "Win it from here" },
+    { path: "/report", heading: "Report card" },
     { path: "/coach", heading: "Coach" },
     { path: "/review", heading: "Review Queue" },
     { path: "/repertoire", heading: "Repertoire" },

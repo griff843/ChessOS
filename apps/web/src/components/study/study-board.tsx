@@ -15,6 +15,11 @@ interface StudyBoardProps {
   disabled?: boolean;
   highlightSquares?: { from?: string; to?: string };
   size?: number;
+  /** Turns the board into a picker: a click reports the square instead of moving. */
+  onSquarePick?: (square: string) => void;
+  /** Extra background colors by square. */
+  squareColors?: Record<string, string>;
+  arrows?: { startSquare: string; endSquare: string; color: string }[];
 }
 
 export function StudyBoard({
@@ -25,6 +30,9 @@ export function StudyBoard({
   disabled = false,
   highlightSquares,
   size = 480,
+  onSquarePick,
+  squareColors,
+  arrows,
 }: StudyBoardProps) {
   const [moveFrom, setMoveFrom] = useState<string | null>(null);
   const [flipped, setFlipped] = useState(false);
@@ -57,12 +65,19 @@ export function StudyBoard({
         background: "rgba(251, 191, 36, 0.4)",
       };
     }
+    for (const [square, background] of Object.entries(squareColors ?? {})) {
+      styles[square] = { ...styles[square], background };
+    }
     return styles;
-  }, [moveFrom, highlightSquares, game]);
+  }, [moveFrom, highlightSquares, squareColors, game]);
 
   const handleSquareClick = useCallback(
     ({ square }: { piece: unknown; square: string }) => {
       if (disabled) return;
+      if (onSquarePick) {
+        onSquarePick(square);
+        return;
+      }
 
       if (!moveFrom) {
         const piece = game.get(square as never);
@@ -89,7 +104,7 @@ export function StudyBoard({
 
       onMove(moveStr);
     },
-    [disabled, moveFrom, game, sideToMove, onMove]
+    [disabled, moveFrom, game, sideToMove, onMove, onSquarePick]
   );
 
   const handlePieceDrop = useCallback(
@@ -128,7 +143,7 @@ export function StudyBoard({
     position: fen,
     boardOrientation: flipped ? (defaultOrientation === "white" ? "black" : "white") : defaultOrientation,
     animationDurationInMs: 200,
-    allowDragging: !disabled,
+    allowDragging: !disabled && !onSquarePick,
     boardStyle: {
       borderRadius: "8px",
       overflow: "hidden",
@@ -136,13 +151,14 @@ export function StudyBoard({
     darkSquareStyle: { backgroundColor: "#4a4a5e" },
     lightSquareStyle: { backgroundColor: "#7a7a8e" },
     squareStyles,
+    ...(arrows ? { arrows } : {}),
     onSquareClick: handleSquareClick,
     onPieceDrop: handlePieceDrop as never,
   };
 
   return (
     <div>
-      <div className="rounded-xl border border-border bg-surface-elevated p-3" style={{ width: size + 24 }}>
+      <div className="rounded-xl border border-border bg-surface-elevated p-3" style={{ width: size + 24, maxWidth: "100%" }}>
         <Chessboard options={options} />
       </div>
       <div className="mt-2 flex justify-center">

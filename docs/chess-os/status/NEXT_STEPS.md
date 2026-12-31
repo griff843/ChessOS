@@ -1,6 +1,6 @@
 # Chess OS — Next Steps
 
-> **Last updated:** 2026-12-31 (M-E2E-01 — browser tests run on a fresh copy)
+> **Last updated:** 2026-12-31 (M-PRACTICE-01 — safety check, Win it from here, report card)
 > **Authority:** Prioritized queue of next sprint candidates. Update after each sprint.
 
 ---
@@ -75,6 +75,8 @@
 ---
 
 - [x] **M-DRILL-GRADING-01, M-CHESSCOM-01, M-E2E-01:** equal moves accepted in drills, one-button Chess.com import, self-contained browser tests — **COMPLETE**
+
+- [x] **M-PRACTICE-01:** safety check trainer, Win it from here, weekly report card — **COMPLETE**
 
 ## Next Sprint Queue (Prioritized)
 
