@@ -30,7 +30,7 @@ The core pipeline (M1–M9) is fully operational. The web application (M10–M12
 - Game review: unified CoachingReview surface, static board, game context loader
 - Opening branch repair UI, repertoire drill console
 - Coach overview panel, coaching memory summary
-- E2E test suite (Playwright, 250 tests, self-contained test data)
+- E2E test suite (Playwright, 251 tests, self-contained test data)
 - Data integrity: safe-parse, validators, atomic writes
 - Strategic intelligence: pattern library, readiness forecast, composition rationale
 
