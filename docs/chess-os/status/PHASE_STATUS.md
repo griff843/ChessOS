@@ -39,6 +39,7 @@
 | M-SKILL-01 | Wave 4 Skill 2 — position-concept-audit skill written (39 concept tags, 6 families) | ✅ Complete |
 | M-SKILL-02 | Wave 4 Skill 3 — session-quality-evaluator skill written (7 dimensions, 4-level verdict) | ✅ Complete |
 | M-UX-REDESIGN-01 | Full UX audit (Playwright) + 11-item redesign (mobile fix, jargon scrub, hero CTA, nav split, demo filter, empty states) | ✅ Complete |
+| M-PRACTICE-01 | Safety check trainer, Win it from here, weekly report card | ✅ Complete |
 
 ---
 

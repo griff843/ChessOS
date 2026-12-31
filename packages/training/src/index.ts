@@ -192,3 +192,5 @@ export * from './repair/evaluate-coaching-memory';
 export * from './repair/evaluate-target-accuracy';
 export * from './repair/build-coaching-memory-summary';
 
+
+export * from './practice';

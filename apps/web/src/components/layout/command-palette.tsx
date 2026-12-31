@@ -8,6 +8,9 @@ import {
   GraduationCap,
   ListChecks,
   BookOpen,
+  ShieldCheck,
+  Trophy,
+  ClipboardList,
   Layers,
   Clock,
   Settings,
@@ -33,6 +36,9 @@ interface Command {
 const commands: Command[] = [
   // Navigate
   { id: "dashboard", label: "Dashboard", group: "Navigate", icon: <LayoutDashboard className="h-4 w-4" />, href: "/", keywords: ["home", "overview"] },
+  { id: "safety", label: "Safety check", group: "Navigate", icon: <ShieldCheck className="h-4 w-4" />, href: "/safety", keywords: ["blunder", "hanging", "threat", "trainer"] },
+  { id: "win-it", label: "Win it from here", group: "Navigate", icon: <Trophy className="h-4 w-4" />, href: "/win-it", keywords: ["winning", "convert", "engine", "play"] },
+  { id: "report", label: "Report card", group: "Navigate", icon: <ClipboardList className="h-4 w-4" />, href: "/report", keywords: ["weekly", "progress", "focus"] },
   { id: "games", label: "Games", group: "Navigate", icon: <Swords className="h-4 w-4" />, href: "/games", keywords: ["library", "review", "game", "diagnosis"] },
   { id: "coach", label: "Coach", group: "Navigate", icon: <GraduationCap className="h-4 w-4" />, href: "/coach", keywords: ["advice", "plan"] },
   { id: "review", label: "Review", group: "Navigate", icon: <ListChecks className="h-4 w-4" />, href: "/review", keywords: ["due", "overdue", "queue"] },

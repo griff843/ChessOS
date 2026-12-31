@@ -51,6 +51,10 @@ Other pages (Coach, Review, Curriculum) also show readiness-aware guidance inste
 
 Open Import & Analyze, enter your username, and press `Get my games`. It downloads new games, finds your mistakes, and builds a session. See [Import & Analyze](./IMPORT_ANALYZE.md).
 
+### Practice
+
+Do a round of Safety check and play one position in Win it from here. Report card shows how your real games are going and what to focus on. See [Practice](./PRACTICE.md).
+
 ### Generate a Study Session
 
 Three ways:

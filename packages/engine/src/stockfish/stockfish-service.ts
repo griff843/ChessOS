@@ -8,6 +8,8 @@ export type EngineMode = "stockfish" | "stub";
 export interface CreateEngineOptions {
   mode?: EngineMode;
   depth?: number;
+  /** Play at Stockfish's weakest rated level (about 1320) instead of full strength. */
+  limitStrength?: boolean;
 }
 
 /**
@@ -31,6 +33,6 @@ export async function createEngine(
   // mode === "stockfish"
   const binaryPath = findStockfish(); // throws if not found
   const engine = new UciStockfishEngine(binaryPath);
-  await engine.init();
+  await engine.init(options?.limitStrength ? { UCI_LimitStrength: true } : {});
   return engine;
 }

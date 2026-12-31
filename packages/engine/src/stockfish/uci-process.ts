@@ -21,8 +21,8 @@ export class UciStockfishEngine implements AnalysisEngine {
 
   constructor(private readonly binaryPath: string) {}
 
-  /** Spawn the process and complete the UCI handshake. */
-  async init(): Promise<void> {
+  /** Spawn the process, complete the UCI handshake and set any engine options. */
+  async init(options: Record<string, string | number | boolean> = {}): Promise<void> {
     this.process = spawn(this.binaryPath, {
       stdio: ["pipe", "pipe", "pipe"],
     });
@@ -43,6 +43,9 @@ export class UciStockfishEngine implements AnalysisEngine {
       this.sendAndWait("uci", "uciok", UCI_TIMEOUT_MS),
       spawnFailed,
     ]);
+    for (const [name, value] of Object.entries(options)) {
+      this.send(`setoption name ${name} value ${value}`);
+    }
     await this.sendAndWait("isready", "readyok", UCI_TIMEOUT_MS);
   }
 
