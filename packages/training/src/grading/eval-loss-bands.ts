@@ -3,8 +3,7 @@
  *
  * Separate from classifier MISTAKE_THRESHOLDS because:
  *   1. These grade user attempts, not original game moves
- *   2. No side-to-move tempo artifact (eval loss is direct difference)
- *   3. Tighter bands (50/150/300 vs 100/200/350)
+ *   2. The two sets of bands can be tuned independently
  */
 
 /**

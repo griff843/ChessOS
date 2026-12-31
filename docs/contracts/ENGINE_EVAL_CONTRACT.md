@@ -9,7 +9,8 @@ Suggested shape:
 
 ```ts
 type EvaluatedPosition = PositionSnapshot & {
-  evalCp: number
+  evalCp: number   // White's perspective, capped at +/-1000
+  mateIn?: number  // White's perspective, only when a mate is forced
   depth: number
   bestMove?: string
   pv?: string[]
@@ -18,6 +19,10 @@ type EvaluatedPosition = PositionSnapshot & {
 Rules
 
 evaluation must preserve original snapshot fields
+
+UCI scores are from the side to move's perspective and must be converted to White's perspective in evaluatePosition()
+
+a forced mate scores the cap for the winning side, never 0
 
 engine metadata must be explicit
 

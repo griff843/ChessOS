@@ -23,18 +23,18 @@ type MistakeClassification = {
   label: MistakeLabel
   phase: "opening" | "middlegame" | "endgame"
 }
-## Thresholds (calibrated)
+## Thresholds
 
-Engine eval includes a side-to-move tempo bonus (~35-40cp per side), which inflates raw swing by ~70-80cp for every move. Thresholds absorb this artifact:
+Both evals are from White's perspective (see `ENGINE_EVAL_CONTRACT.md`), so a perfect move loses about 0cp:
 
-| Label | Raw swing range |
+| Label | Centipawn loss |
 |-------|----------------|
-| best_or_ok | < 100cp |
-| inaccuracy | 100-199cp |
-| mistake | 200-349cp |
-| blunder | >= 350cp |
+| best_or_ok | < 50cp |
+| inaccuracy | 50-99cp |
+| mistake | 100-249cp |
+| blunder | >= 250cp |
 
-See `docs/analysis/MISTAKE_CLASSIFICATION_CALIBRATION.md` for calibration details.
+Known blunders are pinned in `packages/classifier/src/mistakes/known-blunders.test.ts`.
 
 ## Rules
 

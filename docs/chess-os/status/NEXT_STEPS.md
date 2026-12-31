@@ -1,6 +1,6 @@
 # Chess OS — Next Steps
 
-> **Last updated:** 2026-03-17 (M-UX-REDESIGN-01 complete — full UX audit + 11-item redesign)
+> **Last updated:** 2026-12-31 (M-EVAL-FIX-01 — engine score perspective and mate handling fixed)
 > **Authority:** Prioritized queue of next sprint candidates. Update after each sprint.
 
 ---
@@ -75,6 +75,9 @@
 ---
 
 ## Next Sprint Queue (Prioritized)
+
+### 0. Regenerate artifacts after M-EVAL-FIX-01
+Re-import real games with corrected labels, then rebuild targets, exercises, sessions and the model.
 
 ### 1. Verify web app session execution
 Start dev server (`cd apps/web && npx next dev --webpack -p 3001`), load `/study/session-054cd81e`, confirm board shows White's perspective and exercises render correctly.

@@ -1,5 +1,11 @@
 # Mistake Classification Calibration Report
 
+> **Superseded 2026-12-31.** The "tempo artifact" below was a bug, not a property
+> of the engine. UCI reports scores from the side to move's perspective, and the
+> pipeline read them as White's, so each swing was the sum of two evals instead
+> of their difference. Scores are now converted in `evaluatePosition()` and the
+> thresholds are back to 50/100/250. Kept for history only.
+
 Date: 2026-03-06
 Engine: Stockfish 18 (depth 20)
 Sample: Ruy Lopez, 40 plies (20 moves), drawn game (`sample-game-001`)
