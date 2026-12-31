@@ -340,8 +340,8 @@ export default async function CoachPage() {
         <div className="mb-6 grid gap-6 lg:grid-cols-2">
           <SectionCard title="Repertoire Coaching" subtitle="Lines under practical pressure">
             <div className="space-y-3">
-              {plan?.repertoireFocuses.slice(0, 3).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {plan?.repertoireFocuses.slice(0, 3).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                     <Badge variant="warning">Priority {entry.reviewPriority.toFixed(2)}</Badge>
@@ -373,8 +373,8 @@ export default async function CoachPage() {
         <div className="mb-6 grid gap-6 lg:grid-cols-2">
           <SectionCard title="Transfer Repair" subtitle="First bad moments to coach directly">
             <div className="space-y-3">
-              {repertoireTransferCoaching.fragileLines.slice(0, 3).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {repertoireTransferCoaching.fragileLines.slice(0, 3).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                     <Badge variant="warning">{entry.transferFailureType.replace(/_/g, " ")}</Badge>
@@ -407,8 +407,8 @@ export default async function CoachPage() {
         <div className="mb-6 grid gap-6 lg:grid-cols-2">
           <SectionCard title="Drill Memory Coaching" subtitle="When line recall needs direct repair">
             <div className="space-y-3">
-              {repertoireDrillMemory.fragileLines.slice(0, 3).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {repertoireDrillMemory.fragileLines.slice(0, 3).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                     <Badge variant="warning">{entry.spacedReviewBucket.replace(/_/g, " ")}</Badge>

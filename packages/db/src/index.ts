@@ -7,3 +7,4 @@ export * from "./persistence/write-jsonl-file";
 export * from "./persistence/export-evaluated-positions";
 export * from "./persistence/export-training-dataset";
 export * from "./persistence/export-training-dataset-jsonl";
+export * from "./persistence/analysis-meta";

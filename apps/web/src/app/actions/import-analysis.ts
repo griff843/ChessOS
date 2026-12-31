@@ -11,10 +11,14 @@ import {
   getImportAnalysisOverview,
   getImportLogPath,
   getImportSourceDir,
+  isAnalysisActive,
+  loadImportAnalysisStatus,
+  setAnalysisActive,
   writeImportAnalysisStatus,
 } from "@/lib/import-analysis";
 import { ROOT } from "@/lib/paths";
-import { runImportEvaluationBatch } from "@/lib/import-worker";
+import { IMPORT_DEPTH, runImportEvaluationBatch } from "@/lib/import-worker";
+import { archiveLegacyAnalysis } from "@/lib/legacy-archive";
 import type { ImportAnalysisStatus, ImportPipelineStep } from "@/lib/import-types";
 
 export interface UploadPgnFilesResult {
@@ -29,8 +33,6 @@ export interface RunImportAnalysisResult {
   status: ImportAnalysisStatus | null;
   message: string;
 }
-
-let analysisRunning = false;
 
 function createCompletedSteps(
   readyFileCount: number,
@@ -209,11 +211,8 @@ export async function uploadPgnFiles(formData: FormData): Promise<UploadPgnFiles
 }
 
 export async function runImportAnalysis(): Promise<RunImportAnalysisResult> {
-  if (analysisRunning) {
-    const status = await persistStatus({
-      status: "running",
-      steps: defaultImportPipelineSteps(),
-    });
+  if (isAnalysisActive()) {
+    const status = await loadImportAnalysisStatus();
     return {
       success: false,
       didRun: false,
@@ -278,7 +277,7 @@ export async function runImportAnalysis(): Promise<RunImportAnalysisResult> {
     };
   }
 
-  analysisRunning = true;
+  setAnalysisActive(true);
   const startedAt = new Date().toISOString();
   const stockfishPath = findStockfish();
   await ensureImportWorkspace();
@@ -302,6 +301,9 @@ export async function runImportAnalysis(): Promise<RunImportAnalysisResult> {
   });
 
   try {
+    const archived = await archiveLegacyAnalysis();
+    if (archived) await appendLog(`[import] earlier data moved to ${archived}`);
+
     status = await withImportEnvironment(
       {
         PGN_DIR: overview.sourceDir,
@@ -309,10 +311,13 @@ export async function runImportAnalysis(): Promise<RunImportAnalysisResult> {
         STOCKFISH_PATH: stockfishPath,
       },
       async () => {
-        const workerIndex = { processDirectory: runImportEvaluationBatch };
-        await runLoggedStep("worker:index", async () => {
-          await workerIndex.processDirectory(overview.sourceDir, "stockfish");
-        });
+        const batch = await runLoggedStep("worker:index", () =>
+          runImportEvaluationBatch(overview.sourceDir, "stockfish", IMPORT_DEPTH, async (done, total) => {
+            steps = setStep(steps, "discover", "complete", `${total} PGN file(s) detected`);
+            steps = setStep(steps, "evaluate", "running", `Analyzing game ${done + 1} of ${total}`);
+            await persistStatus({ status: "running", steps, startedAt, engineBinary: stockfishPath });
+          })
+        );
 
         steps = setStep(
           steps,
@@ -324,7 +329,7 @@ export async function runImportAnalysis(): Promise<RunImportAnalysisResult> {
           steps,
           "evaluate",
           "complete",
-          "Game artifacts refreshed from canonical engine analysis."
+          `${batch.gamesProcessed} game(s) analyzed, ${batch.gamesReused} already done.`
         );
         await persistStatus({
           status: "running",
@@ -456,7 +461,7 @@ export async function runImportAnalysis(): Promise<RunImportAnalysisResult> {
       message,
     };
   } finally {
-    analysisRunning = false;
+    setAnalysisActive(false);
   }
 }
 

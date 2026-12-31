@@ -11,6 +11,10 @@ import {
   exportTrainingDataset,
   exportTrainingDatasetJsonl,
   getAggregatedDatasetPath,
+  getTrainingDatasetPath,
+  hashPgn,
+  readCurrentAnalysis,
+  writeAnalysisMeta,
   initJsonlFile,
   appendJsonlRows,
 } from "@chess-os/db";
@@ -27,8 +31,16 @@ import {
   type TrainingDatasetRow,
 } from "@chess-os/training";
 
+/**
+ * Deep enough for the mistakes that decide club games, and several times
+ * faster than depth 20, which matters when a first import has 60 games.
+ */
+export const IMPORT_DEPTH = 14;
+
 export interface ImportBatchResult {
   gamesProcessed: number;
+  /** Games whose earlier analysis was still valid and was used as is. */
+  gamesReused: number;
   totalPositions: number;
   totalRows: number;
   aggregatedPath: string;
@@ -37,7 +49,8 @@ export interface ImportBatchResult {
 export async function runImportEvaluationBatch(
   dirPath: string,
   mode: EngineMode = "stockfish",
-  depth = 20
+  depth = IMPORT_DEPTH,
+  onProgress?: (done: number, total: number) => Promise<void> | void
 ): Promise<ImportBatchResult> {
   const files = (await readdir(dirPath, { withFileTypes: true }))
     .filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === ".pgn")
@@ -47,6 +60,7 @@ export async function runImportEvaluationBatch(
   if (files.length === 0) {
     return {
       gamesProcessed: 0,
+      gamesReused: 0,
       totalPositions: 0,
       totalRows: 0,
       aggregatedPath: getAggregatedDatasetPath(),
@@ -61,9 +75,11 @@ export async function runImportEvaluationBatch(
   let totalPositions = 0;
   let totalRows = 0;
   let gamesProcessed = 0;
+  let gamesReused = 0;
 
   try {
-    for (const file of files) {
+    for (const [index, file] of files.entries()) {
+      await onProgress?.(index, files.length);
       const filePath = resolve(dirPath, file);
       const gameId = basename(file, extname(file));
       const pgn = await readFile(filePath, "utf-8");
@@ -72,6 +88,25 @@ export async function runImportEvaluationBatch(
         headers: parsePgnHeaders(pgn),
         preferredPlayerName: process.env.CHESS_OS_PLAYER_NAME ?? null,
       });
+      const pgnHash = hashPgn(pgn);
+
+      const previous = mode === "stockfish" ? readCurrentAnalysis(gameId) : null;
+      if (
+        previous &&
+        previous.pgnHash === pgnHash &&
+        previous.heroColor === heroColor &&
+        previous.depth >= depth
+      ) {
+        const dataset = JSON.parse(await readFile(getTrainingDatasetPath(gameId), "utf-8")) as {
+          rows: TrainingDatasetRow[];
+        };
+        appendJsonlRows(aggregatedPath, dataset.rows);
+        totalPositions += previous.positions;
+        totalRows += dataset.rows.length;
+        gamesReused += 1;
+        continue;
+      }
+
       const { snapshots } = pgnToSnapshots(pgn, gameId);
 
       const evaluated: EvaluatedPosition[] = [];
@@ -112,6 +147,13 @@ export async function runImportEvaluationBatch(
         },
       });
       exportTrainingDatasetJsonl({ gameId, rows });
+      writeAnalysisMeta(gameId, {
+        engineMode: mode,
+        depth,
+        pgnHash,
+        heroColor,
+        positions: evaluated.length,
+      });
       appendJsonlRows(aggregatedPath, rows);
 
       totalPositions += evaluated.length;
@@ -124,6 +166,7 @@ export async function runImportEvaluationBatch(
 
   return {
     gamesProcessed,
+    gamesReused,
     totalPositions,
     totalRows,
     aggregatedPath,

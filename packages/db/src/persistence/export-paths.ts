@@ -39,6 +39,13 @@ export function getTrainingDatasetPath(gameId: string): string {
 }
 
 /**
+ * Canonical path for the record of how a game was analyzed.
+ */
+export function getAnalysisMetaPath(gameId: string): string {
+  return resolve(getGameOutputDir(gameId), "analysis-meta.json");
+}
+
+/**
  * Canonical path for the per-game training dataset JSONL artifact.
  */
 export function getTrainingDatasetJsonlPath(gameId: string): string {

@@ -47,6 +47,10 @@ Other pages (Coach, Review, Curriculum) also show readiness-aware guidance inste
 
 ## Daily Use
 
+### Bring In Your Chess.com Games
+
+Open Import & Analyze, enter your username, and press `Get my games`. It downloads new games, finds your mistakes, and builds a session. See [Import & Analyze](./IMPORT_ANALYZE.md).
+
 ### Generate a Study Session
 
 Three ways:

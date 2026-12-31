@@ -5,15 +5,21 @@
  * - All positions with actualLabel in {inaccuracy, mistake, blunder}
  * - Positions with actualLabel === "best_or_ok" only if predictedRisk >= 0.4
  *
- * Ranking: by targetPriority descending, top N.
+ * Errors that hardly changed the chance of winning are left out.
+ *
+ * Ranking: by targetPriority descending, top N. When the player's color is
+ * known, each side gets its own top N, so an opponent's blunders can't push
+ * the player's own mistakes off the list.
  */
 
 import type { CriticalPosition } from "../intelligence/types";
 import { classifyTargetType } from "./classify-target-type";
-import { computeTargetPriority } from "./compute-target-priority";
+import { computeTargetPriority, winChanceLost } from "./compute-target-priority";
 import type { TrainingTarget } from "./types";
 
 const DEFAULT_TOP_N = 10;
+/** An error costing less win chance than this (points) isn't worth drilling. */
+const MIN_COST_POINTS = 3;
 
 /**
  * Select, classify, prioritize, and rank training targets.
@@ -29,11 +35,18 @@ export function selectTrainingTargets(
     const targetType = classifyTargetType(pos.actualLabel, pos.predictedRisk);
     if (targetType === null) continue;
 
+    const costPoints =
+      pos.swingCp === undefined ? undefined : winChanceLost(pos.evalCp, pos.swingCp, pos.mover);
+    if (targetType !== "critical_test" && costPoints !== undefined && costPoints < MIN_COST_POINTS) {
+      continue;
+    }
+
     const { priority, factors } = computeTargetPriority(
       pos.criticalityScore,
       pos.actualLabel,
       pos.evalCp,
-      pos.phase
+      pos.phase,
+      costPoints
     );
 
     candidates.push({
@@ -61,7 +74,13 @@ export function selectTrainingTargets(
   // Sort by priority descending, take top N
   candidates.sort((a, b) => b.targetPriority - a.targetPriority);
 
-  const selected = candidates.slice(0, topN);
+  const takenBySide = new Map<string, number>();
+  const selected = candidates.filter((candidate) => {
+    const side = candidate.heroColor ? candidate.mover : "all";
+    const taken = takenBySide.get(side) ?? 0;
+    takenBySide.set(side, taken + 1);
+    return taken < topN;
+  });
   for (let i = 0; i < selected.length; i++) {
     selected[i].rank = i + 1;
   }

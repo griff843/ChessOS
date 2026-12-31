@@ -70,9 +70,9 @@ export function formatTrainingTargetsMd(
     md += `Priority breakdown:\n\n`;
     md += `| Factor | Value |\n`;
     md += `|--------|-------|\n`;
-    md += `| Criticality (×0.40) | ${fmtScore(t.priorityFactors.criticalityComponent)} |\n`;
-    md += `| Label severity (×0.35) | ${fmtScore(t.priorityFactors.labelSeverityComponent)} |\n`;
-    md += `| Eval tension (×0.15) | ${fmtScore(t.priorityFactors.tensionComponent)} |\n`;
+    md += `| Criticality (×0.20) | ${fmtScore(t.priorityFactors.criticalityComponent)} |\n`;
+    md += `| Win chance lost (×0.60) | ${fmtScore(t.priorityFactors.labelSeverityComponent)} |\n`;
+    md += `| Eval tension (×0.10) | ${fmtScore(t.priorityFactors.tensionComponent)} |\n`;
     md += `| Phase weight (×0.10) | ${fmtScore(t.priorityFactors.phaseComponent)} |\n`;
   }
 

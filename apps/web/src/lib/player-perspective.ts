@@ -6,7 +6,7 @@ import {
   inferHeroColorForGame,
   parsePgnHeaders,
 } from "@chess-os/training";
-import { ROOT } from "./paths";
+import { getPgnDir } from "./paths";
 
 function configuredPlayerName(): string | null {
   const fromEnv = process.env.CHESS_OS_PLAYER_NAME?.trim();
@@ -14,7 +14,7 @@ function configuredPlayerName(): string | null {
 }
 
 export async function loadHeroColorByGameId(): Promise<Map<string, ChessColor | null>> {
-  const pgnDir = join(ROOT, "data", "pgn");
+  const pgnDir = getPgnDir();
   const map = new Map<string, ChessColor | null>();
 
   try {

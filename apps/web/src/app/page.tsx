@@ -661,8 +661,8 @@ export default async function DashboardPage() {
 
           <SectionCard title="Top Lines To Review" subtitle="Most fragile repertoire branches">
             <div className="space-y-3">
-              {repertoireReview.topLinesToReview.slice(0, 4).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {repertoireReview.topLinesToReview.slice(0, 4).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                     <Badge variant="accent">{entry.repertoireName}</Badge>
@@ -683,8 +683,8 @@ export default async function DashboardPage() {
         <div className="mb-6 grid gap-6 lg:grid-cols-2">
           <SectionCard title="Transfer Coaching" subtitle="First bad moments behind repertoire drift">
             <div className="space-y-3">
-              {repertoireTransferCoaching.fragileLines.slice(0, 4).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {repertoireTransferCoaching.fragileLines.slice(0, 4).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                     <Badge variant="warning">Urgency {entry.urgency.toFixed(2)}</Badge>
@@ -714,8 +714,8 @@ export default async function DashboardPage() {
         <div className="mb-6 grid gap-6 lg:grid-cols-2">
           <SectionCard title="Drill Memory" subtitle="Line recall stability across your repertoire">
             <div className="space-y-3">
-              {repertoireDrillMemory.fragileLines.slice(0, 4).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {repertoireDrillMemory.fragileLines.slice(0, 4).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                     <Badge variant="warning">{Math.round(entry.forgettingRisk * 100)}% risk</Badge>
@@ -728,8 +728,8 @@ export default async function DashboardPage() {
 
           <SectionCard title="Next Drill Lines" subtitle="Highest-priority repertoire line reviews">
             <div className="space-y-3">
-              {repertoireDrillQueue.nextLinesToReview.slice(0, 4).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {repertoireDrillQueue.nextLinesToReview.slice(0, 4).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                   <p className="mt-1 text-xs text-text-muted">Urgency {entry.urgency.toFixed(2)}{entry.nextRecommendedReviewAt ? ` · next review ${entry.nextRecommendedReviewAt}` : ""}</p>
                 </div>
@@ -756,8 +756,8 @@ export default async function DashboardPage() {
 
           <SectionCard title="Scheduled Repair Drills" subtitle="Lines pulled forward for immediate repair">
             <div className="space-y-3">
-              {repertoireRepair.scheduledDrills.slice(0, 4).map((entry) => (
-                <div key={entry.lineId} className="rounded-lg bg-surface-elevated px-4 py-3">
+              {repertoireRepair.scheduledDrills.slice(0, 4).map((entry, index) => (
+                <div key={`${entry.lineId}-${index}`} className="rounded-lg bg-surface-elevated px-4 py-3">
                   <p className="text-sm font-medium text-text-primary">{entry.lineName}</p>
                   <p className="mt-1 text-xs text-text-muted">Urgency {entry.urgencyScore.toFixed(2)} · {entry.scheduledDrillReason}</p>
                 </div>
