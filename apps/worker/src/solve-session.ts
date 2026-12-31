@@ -54,6 +54,7 @@ import type {
 import {
   validateMove,
 } from "@chess-os/chess-core";
+import { createEngine, measureMove, type AnalysisEngine, type MoveMeasurement } from "@chess-os/engine";
 import {
   getSessionOutputDir,
   getProgressDir,
@@ -192,6 +193,14 @@ async function main(): Promise<void> {
     output: process.stdout,
   });
 
+  // Moves other than the best one are checked with Stockfish when it is installed.
+  let engine: AnalysisEngine | null = null;
+  try {
+    engine = await createEngine({ mode: "stockfish" });
+  } catch {
+    console.warn("[runner] Stockfish not found: moves that aren't the engine's choice can't be checked.");
+  }
+
   const startedAt = new Date().toISOString();
   const attempts: PuzzleAttempt[] = [];
 
@@ -216,6 +225,7 @@ async function main(): Promise<void> {
       if (input.trim().toLowerCase() === "quit" || input.trim().toLowerCase() === "q") {
         console.log("\n[runner] Session aborted by user.");
         rl.close();
+        await engine?.quit?.();
         process.exit(0);
       }
 
@@ -225,12 +235,20 @@ async function main(): Promise<void> {
         continue;
       }
 
-      attempt = gradeAttempt(
-        exercise,
-        i,
-        validation.san!,
-        validation.uci!
-      );
+      const uci = validation.uci!;
+      const isKnownMove = uci === exercise.bestMoveUci || uci === exercise.playedMoveUci;
+      let measured: MoveMeasurement | null = null;
+      if (engine && !isKnownMove) {
+        try {
+          measured = await measureMove(engine, exercise.fen, uci);
+        } catch {
+          // Answers are saved at the end, so a stuck engine must not end the session.
+          console.warn("  Stockfish stopped responding, so moves can't be checked from here on.");
+          await engine.quit?.().catch(() => {});
+          engine = null;
+        }
+      }
+      attempt = gradeAttempt(exercise, i, validation.san!, uci, undefined, measured);
     }
 
     attempts.push(attempt);
@@ -241,6 +259,7 @@ async function main(): Promise<void> {
   }
 
   rl.close();
+  await engine?.quit?.();
 
   // 5. Build results
   const result = buildPuzzleResult(session.sessionId, attempts, startedAt);

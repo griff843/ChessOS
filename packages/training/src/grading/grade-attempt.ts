@@ -8,7 +8,7 @@
 
 import type { EnrichedExercise, PuzzleAttempt } from "../runner/types";
 import type { GradingTier } from "./eval-loss-bands";
-import { classifyMoveQuality } from "./classify-move-quality";
+import { classifyMoveQuality, type MeasuredMove } from "./classify-move-quality";
 import { DEFAULT_UNKNOWN_TIER } from "./eval-loss-bands";
 
 /**
@@ -19,20 +19,23 @@ import { DEFAULT_UNKNOWN_TIER } from "./eval-loss-bands";
  * @param userSan      User's move in SAN notation (already validated)
  * @param userUci      User's move in UCI notation (already validated)
  * @param unknownTier  Tier for moves with unknown eval loss
+ * @param measured     Engine scores for the user's move, when available
  */
 export function gradeAttempt(
   exercise: EnrichedExercise,
   index: number,
   userSan: string,
   userUci: string,
-  unknownTier: GradingTier = DEFAULT_UNKNOWN_TIER
+  unknownTier: GradingTier = DEFAULT_UNKNOWN_TIER,
+  measured: MeasuredMove | null = null
 ): PuzzleAttempt {
   const quality = classifyMoveQuality(
     userUci,
     exercise.bestMoveUci,
     exercise.playedMoveUci ?? null,
     exercise.evalSwing,
-    unknownTier
+    unknownTier,
+    measured
   );
 
   return {
@@ -47,7 +50,8 @@ export function gradeAttempt(
     userMoveUci: userUci,
     engineMove: exercise.bestMoveSan ?? exercise.bestMoveUci,
     engineMoveUci: exercise.bestMoveUci,
-    isCorrect: quality.isExact,
+    // Equally good moves are right answers too, not just the engine's first choice.
+    isCorrect: quality.gradingTier === "exact" || quality.gradingTier === "acceptable",
     gradingTier: quality.gradingTier,
     evalLossCp: quality.evalLossCp,
     timestamp: new Date().toISOString(),

@@ -4,6 +4,8 @@ export interface EngineAnalysisRequest {
   fen: string;
   depth?: number;
   multiPv?: number;
+  /** Restrict the search to these moves (UCI). The score is then the score of the best of them. */
+  searchMoves?: string[];
 }
 
 /** Raw engine output: scores are from the side to move's perspective (UCI). */

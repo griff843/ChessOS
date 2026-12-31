@@ -6,3 +6,4 @@ export * from "./stockfish/uci-process";
 export * from "./stockfish/parse-uci-output";
 export * from "./normalize-score";
 export * from "./evaluate-position";
+export * from "./measure-move";

@@ -229,6 +229,12 @@ export function CognitiveFeedback({
           )}
         </div>
 
+        {attempt.gradingTier === "inaccuracy" && attempt.evalLossCp === null && (
+          <p className="mt-2 text-xs text-text-secondary">
+            Not checked: Stockfish isn&apos;t available, so this move could be fine.
+          </p>
+        )}
+
         <div className="mt-3 flex items-center gap-3">
           <div className="rounded-lg bg-surface px-3 py-2">
             <p className="text-[10px] uppercase tracking-wider text-text-muted">
